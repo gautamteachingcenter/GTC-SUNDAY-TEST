@@ -2389,6 +2389,24 @@
             try {
                 const testId = activeMeta.testId;
                 cand.deviceId = cand.deviceId || getExamDeviceId();
+
+                // A kick is final for this candidate in this test. Check Firebase
+                // before loading the paper, so refresh/re-login cannot bypass it.
+                const existingKickSnap = await get(ref(db, `examKicks/${testId}/${cand.key}`));
+                const existingKick = existingKickSnap.val();
+                if (existingKick && existingKick.action === "kick_now" && existingKick.kicked === true) {
+                    hideLoader();
+                    navigateTo("home");
+                    openDialog(
+                        "⛔",
+                        "इस टेस्ट में प्रवेश बंद है",
+                        "शिक्षक ने आपको इस परीक्षा से बाहर कर दिया है।<br><br><b>इस टेस्ट में दोबारा प्रवेश की अनुमति नहीं है।</b><br>बार-बार लॉगिन करने का प्रयास न करें। किसी समस्या के लिए शिक्षक से संपर्क करें।",
+                        null,
+                        false
+                    );
+                    return;
+                }
+
                 const qSnap = await get(ref(db, `tests/${testId}/questions_public`));
                 const rawQs = qSnap.val();
 
@@ -2696,25 +2714,37 @@
         function attachLiveExamPresenceAndWarnings() {
             const testId = activeMeta.testId;
             examDeviceId = examCand.deviceId || getExamDeviceId();
-            const kickRef = ref(db, `examKicks/${testId}/${examCand.key}/${examDeviceId}`);
+            // Listen at the candidate node (not the device child) so the teacher and
+            // student always use the exact same Firebase path.
+            const kickRef = ref(db, `examKicks/${testId}/${examCand.key}`);
             if (typeof examKickUnsub === "function") examKickUnsub();
             examKickUnsub = onValue(kickRef, (snap) => {
                 const kick = snap.val();
-                // Only a fresh explicit kick command triggers removal. Legacy 5-minute records are ignored.
-                const seenKickKey = `gtc_seen_kick_${testId}_${examCand.key}_${examDeviceId}`;
-                let seenKickId = "";
-                try { seenKickId = localStorage.getItem(seenKickKey) || ""; } catch (e) {}
-                if (kick && kick.action === "kick_now" && kick.kicked === true && kick.kickId && kick.kickId !== seenKickId && !examSubmitted) {
-                    try { localStorage.setItem(seenKickKey, String(kick.kickId)); } catch (e) {}
-                    examSubmitted = true; // Allows the router to leave the exam immediately.
-                    detachExamRealtimeListeners();
-                    try { localStorage.removeItem(getExamStorageKey(testId, examCand.key)); } catch (e) {}
-                    remove(ref(db, `liveRoster/${testId}/${examCand.key}`)).catch(() => {});
-                    hideLoader();
-                    dismissProctorWarning();
-                    navigateTo("home");
-                    showToast("⛔ शिक्षक ने आपको परीक्षा से बाहर कर दिया है। आप Home Page पर वापस आ गए हैं।");
-                }
+                if (!kick || kick.action !== "kick_now" || kick.kicked !== true || !kick.kickId || examSubmitted) return;
+
+                // Stop all exam activity before changing route; the heartbeat must not
+                // recreate this student's liveRoster entry after the teacher removes it.
+                examSubmitted = true;
+                detachExamRealtimeListeners();
+                try { localStorage.removeItem(getExamStorageKey(testId, examCand.key)); } catch (e) {}
+                update(ref(db, `liveRoster/${testId}/${examCand.key}`), {
+                    online: false,
+                    kicked: true,
+                    kickedAt: serverTimestamp(),
+                    lastPing: serverTimestamp()
+                }).catch(() => {});
+                hideLoader();
+                dismissProctorWarning();
+                navigateTo("home");
+                openDialog(
+                    "⛔",
+                    "आपको परीक्षा से बाहर कर दिया गया है",
+                    "शिक्षक ने आपको इस परीक्षा से बाहर कर दिया है।<br><br><b>इस टेस्ट में दोबारा प्रवेश की अनुमति नहीं है।</b><br>बार-बार लॉगिन करने का प्रयास न करें। किसी समस्या के लिए शिक्षक से संपर्क करें।",
+                    null,
+                    false
+                );
+            }, (error) => {
+                console.error("GTC kick listener error:", error);
             });
             const rosterRef = ref(db, `liveRoster/${testId}/${examCand.key}`);
 
@@ -2770,7 +2800,7 @@
         function pushLiveRosterUpdate() {
             if (examSubmitted || !activeMeta || !activeMeta.testId || !examCand.key) return;
             const rosterRef = ref(db, `liveRoster/${activeMeta.testId}/${examCand.key}`);
-            set(rosterRef, {
+            update(rosterRef, {
                 name: examCand.name,
                 roll: examCand.roll,
                 className: examCand.className,
@@ -3994,8 +4024,8 @@
 
             const normalized = list.map(st => {
                 const age = st.lastPing ? (nowMs - Number(st.lastPing)) : 0;
-                const isOnline = st.online === true && age < 60000;
-                const isAlert = (Number(st.tabSwitches) || 0) > 0;
+                const isOnline = st.kicked !== true && st.online === true && age < 60000;
+                const isAlert = st.kicked !== true && (Number(st.tabSwitches) || 0) > 0;
                 return { ...st, isOnline, isAlert };
             });
 
@@ -4056,14 +4086,29 @@
             if (!testId || !candKey || !deviceId) { showToast("⚠️ Student device details नहीं मिले। छात्र का roster refresh होने दें।"); return; }
             openDialog("⛔", "Kick Student Now?", `<b>${escapeHtml(name)}</b> (Roll ${escapeHtml(roll)}) को तुरंत परीक्षा से बाहर करके Home Page पर भेज दिया जाएगा।`, async () => {
                 try {
-                    await set(ref(db, `examKicks/${testId}/${candKey}/${deviceId}`), {
-                        action: "kick_now", kicked: true, kickId: `${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
-                        kickedAt: serverTimestamp(), by: currentUser.email || "teacher", reason: "Teacher immediate kick"
+                    // One canonical command per candidate/test. Student listens to
+                    // this exact node, avoiding device-id/path mismatches.
+                    await set(ref(db, `examKicks/${testId}/${candKey}`), {
+                        action: "kick_now",
+                        kicked: true,
+                        kickId: `${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
+                        targetDeviceId: deviceId,
+                        kickedAt: serverTimestamp(),
+                        by: currentUser.email || "teacher",
+                        reason: "Teacher immediate kick"
                     });
-                    await remove(ref(db, `liveRoster/${testId}/${candKey}`)).catch(() => {});
+                    await update(ref(db, `liveRoster/${testId}/${candKey}`), {
+                        online: false,
+                        kicked: true,
+                        kickedAt: serverTimestamp(),
+                        lastPing: serverTimestamp()
+                    }).catch(() => {});
                     addAdminLog(`KICKED ${name} (Roll ${roll}) immediately back to Home Page.`);
                     showToast(`⛔ ${name} को तुरंत परीक्षा से बाहर कर दिया गया।`);
-                } catch (err) { showToast("❌ Kick लागू नहीं हुआ। Firebase permission जाँचें।"); }
+                } catch (err) {
+                    console.error("GTC teacher kick write failed:", err);
+                    showToast(`❌ Kick नहीं हुआ: ${err && err.code ? err.code : "Firebase error"}`);
+                }
             }, true);
         }
 
