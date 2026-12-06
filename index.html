@@ -2040,7 +2040,6 @@
         let examHeartbeatHandle = null;
         let examTabSwitches = 0;
         let examKickUnsub = null;
-        let examKickCountdownHandle = null;
         let examDeviceId = "";
         let examSubmitted = false;
         let examLang = "hi";
@@ -2345,37 +2344,7 @@
             return sanitizeKey(id);
         }
 
-        async function getCandidateKick(testId, candKey, deviceId) {
-            const snap = await get(ref(db, `examKicks/${testId}/${candKey}/${deviceId}`));
-            const data = snap.val();
-            return data && Number(data.until) > getRealServerNowMs() ? data : null;
-        }
-
-        function showKickLock(untilMs, message = "शिक्षक ने आपको 5 मिनट के लिए परीक्षा से बाहर किया है।") {
-            let overlay = document.getElementById("gtcKickLockOverlay");
-            if (!overlay) {
-                overlay = document.createElement("div");
-                overlay.id = "gtcKickLockOverlay";
-                overlay.style.cssText = "position:fixed;inset:0;z-index:100200;background:rgba(15,23,42,.97);color:#fff;display:flex;align-items:center;justify-content:center;padding:22px;text-align:center";
-                overlay.innerHTML = `<div style="max-width:420px;width:100%;background:#1e293b;border:1px solid #475569;border-radius:20px;padding:26px 20px"><div style="font-size:48px">⛔</div><h2 style="font-size:22px;margin:12px 0">TEST ACCESS PAUSED</h2><p id="gtcKickMessage" style="line-height:1.7;color:#e2e8f0"></p><div id="gtcKickCountdown" style="font-size:38px;font-weight:900;font-family:monospace;margin:18px 0;color:#fbbf24">05:00</div><p style="font-size:12px;color:#cbd5e1">समय पूरा होने के बाद लॉगिन पेज से दोबारा प्रयास करें।</p></div>`;
-                document.body.appendChild(overlay);
-            }
-            document.getElementById("gtcKickMessage").textContent = message;
-            overlay.style.display = "flex";
-            if (examKickCountdownHandle) clearInterval(examKickCountdownHandle);
-            const tick = () => {
-                const left = Math.max(0, Math.ceil((Number(untilMs) - getRealServerNowMs()) / 1000));
-                const el = document.getElementById("gtcKickCountdown");
-                if (el) el.textContent = `${String(Math.floor(left / 60)).padStart(2,"0")}:${String(left % 60).padStart(2,"0")}`;
-                if (left <= 0) {
-                    clearInterval(examKickCountdownHandle); examKickCountdownHandle = null;
-                    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
-                    showToast("✅ 5 मिनट पूरे! अब दोबारा लॉगिन कर सकते हैं।");
-                    if (currentRoute === "exam") navigateTo("login");
-                }
-            };
-            tick(); examKickCountdownHandle = setInterval(tick, 1000);
-        }
+        // Teacher kick is an immediate removal only; there is no cooldown or re-entry timer.
 
         function handleCandidateLoginSubmit(ev) {
             ev.preventDefault();
@@ -2396,19 +2365,13 @@
 
             const candKey = `${sanitizeKey(roll)}__${sanitizeKey(name)}`;
             const deviceId = getExamDeviceId();
-            (async () => {
-                try {
-                    const kicked = await getCandidateKick(activeMeta.testId, candKey, deviceId);
-                    if (kicked) { showKickLock(Number(kicked.until)); return; }
-                } catch (err) { showToast("⚠️ Kick status verify नहीं हो सका। इंटरनेट जाँचें और फिर प्रयास करें।"); return; }
-                openDialog(
-                    "📝",
-                    "Verify Your Details",
-                    `नाम: <b>${escapeHtml(name)}</b><br>रोल नंबर: <b>${escapeHtml(roll)}</b><br>कक्षा: <b>${escapeHtml(className)}</b><br>भाषा: <b>${lang === "hi" ? "हिन्दी" : "English"}</b><br><br>क्या आप परीक्षा शुरू करना चाहते हैं?`,
-                    () => launchLiveExam({ name, roll, className, lang, key: candKey, deviceId }),
-                    true
-                );
-            })();
+            openDialog(
+                "📝",
+                "Verify Your Details",
+                `नाम: <b>${escapeHtml(name)}</b><br>रोल नंबर: <b>${escapeHtml(roll)}</b><br>कक्षा: <b>${escapeHtml(className)}</b><br>भाषा: <b>${lang === "hi" ? "हिन्दी" : "English"}</b><br><br>क्या आप परीक्षा शुरू करना चाहते हैं?`,
+                () => launchLiveExam({ name, roll, className, lang, key: candKey, deviceId }),
+                true
+            );
         }
 
         // ===================================================================
@@ -2426,8 +2389,6 @@
             try {
                 const testId = activeMeta.testId;
                 cand.deviceId = cand.deviceId || getExamDeviceId();
-                const activeKick = await getCandidateKick(testId, cand.key, cand.deviceId);
-                if (activeKick) { hideLoader(); showKickLock(Number(activeKick.until)); return; }
                 const qSnap = await get(ref(db, `tests/${testId}/questions_public`));
                 const rawQs = qSnap.val();
 
@@ -2739,11 +2700,20 @@
             if (typeof examKickUnsub === "function") examKickUnsub();
             examKickUnsub = onValue(kickRef, (snap) => {
                 const kick = snap.val();
-                if (kick && Number(kick.until) > getRealServerNowMs() && !examSubmitted) {
-                    examSubmitted = true;
+                // Only a fresh explicit kick command triggers removal. Legacy 5-minute records are ignored.
+                const seenKickKey = `gtc_seen_kick_${testId}_${examCand.key}_${examDeviceId}`;
+                let seenKickId = "";
+                try { seenKickId = localStorage.getItem(seenKickKey) || ""; } catch (e) {}
+                if (kick && kick.action === "kick_now" && kick.kicked === true && kick.kickId && kick.kickId !== seenKickId && !examSubmitted) {
+                    try { localStorage.setItem(seenKickKey, String(kick.kickId)); } catch (e) {}
+                    examSubmitted = true; // Allows the router to leave the exam immediately.
                     detachExamRealtimeListeners();
+                    try { localStorage.removeItem(getExamStorageKey(testId, examCand.key)); } catch (e) {}
                     remove(ref(db, `liveRoster/${testId}/${examCand.key}`)).catch(() => {});
-                    showKickLock(Number(kick.until));
+                    hideLoader();
+                    dismissProctorWarning();
+                    navigateTo("home");
+                    showToast("⛔ शिक्षक ने आपको परीक्षा से बाहर कर दिया है। आप Home Page पर वापस आ गए हैं।");
                 }
             });
             const rosterRef = ref(db, `liveRoster/${testId}/${examCand.key}`);
@@ -4073,7 +4043,7 @@
                         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                             ${badge}
                             <button type="button" class="chip-btn danger" style="min-height:32px; padding:3px 9px; font-size:11px;" onclick="event.stopPropagation(); quickSirenStudent('${escapeAttr(s.roll)}', '${escapeAttr(s.name)}')">🚨 Alert</button>
-                            ${s.isOnline && s.deviceId ? `<button type="button" class="chip-btn danger" style="min-height:32px;padding:3px 9px;font-size:11px;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="event.stopPropagation(); kickLiveStudent('${escapeAttr(s.key)}','${escapeAttr(s.deviceId)}','${escapeAttr(s.name)}','${escapeAttr(s.roll)}')">⛔ Kick 5m</button>` : ""}
+                            ${s.isOnline && s.deviceId ? `<button type="button" class="chip-btn danger" style="min-height:32px;padding:3px 9px;font-size:11px;background:#7f1d1d;color:#fff;border-color:#991b1b" onclick="event.stopPropagation(); kickLiveStudent('${escapeAttr(s.key)}','${escapeAttr(s.deviceId)}','${escapeAttr(s.name)}','${escapeAttr(s.roll)}')">⛔ Kick</button>` : ""}
                         </div>
                     </div>
                 `;
@@ -4084,15 +4054,15 @@
             if (!currentUser) { showToast("⚠️ Teacher login आवश्यक है।"); return; }
             const testId = (activeMeta && activeMeta.testId) || sanitizeKey(document.getElementById("cfgTestId").value);
             if (!testId || !candKey || !deviceId) { showToast("⚠️ Student device details नहीं मिले। छात्र का roster refresh होने दें।"); return; }
-            openDialog("⛔", "Kick Student for 5 Minutes?", `<b>${escapeHtml(name)}</b> (Roll ${escapeHtml(roll)}) को तुरंत टेस्ट से बाहर कर दिया जाएगा। इसी फोन/ब्राउज़र पर 5 मिनट तक दोबारा टेस्ट शुरू नहीं होगा।`, async () => {
-                const until = getRealServerNowMs() + 5 * 60 * 1000;
+            openDialog("⛔", "Kick Student Now?", `<b>${escapeHtml(name)}</b> (Roll ${escapeHtml(roll)}) को तुरंत परीक्षा से बाहर करके Home Page पर भेज दिया जाएगा।`, async () => {
                 try {
                     await set(ref(db, `examKicks/${testId}/${candKey}/${deviceId}`), {
-                        kickedAt: serverTimestamp(), until, durationMs: 300000, by: currentUser.email || "teacher", reason: "Teacher kick"
+                        action: "kick_now", kicked: true, kickId: `${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
+                        kickedAt: serverTimestamp(), by: currentUser.email || "teacher", reason: "Teacher immediate kick"
                     });
-                    await remove(ref(db, `liveRoster/${testId}/${candKey}`));
-                    addAdminLog(`KICKED ${name} (Roll ${roll}) for 5 minutes on device ${deviceId}.`);
-                    showToast(`⛔ ${name} को 5 मिनट के लिए Kick किया गया।`);
+                    await remove(ref(db, `liveRoster/${testId}/${candKey}`)).catch(() => {});
+                    addAdminLog(`KICKED ${name} (Roll ${roll}) immediately back to Home Page.`);
+                    showToast(`⛔ ${name} को तुरंत परीक्षा से बाहर कर दिया गया।`);
                 } catch (err) { showToast("❌ Kick लागू नहीं हुआ। Firebase permission जाँचें।"); }
             }, true);
         }
