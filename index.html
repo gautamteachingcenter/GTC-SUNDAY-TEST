@@ -1,0 +1,3562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#0284c7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Gautam Teaching Centre | Official Cloud CBT Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Mukta:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-deep: #0369a1;
+            --primary-soft: #f0f9ff;
+            --primary-border: #bae6fd;
+            --primary-glow: rgba(2, 132, 199, 0.18);
+
+            --accent: #4f46e5;
+            --accent-deep: #3730a3;
+            --accent-soft: #eef2ff;
+            --accent-border: #c7d2fe;
+
+            --gold: #d97706;
+            --gold-soft: #fffbeb;
+            --gold-border: #fde68a;
+
+            --bg-page: #f1f5f9;
+            --surface: #ffffff;
+            --surface-muted: #f8fafc;
+
+            --border-light: #e2e8f0;
+            --border-card: #cbd5e1;
+
+            --text-heading: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+
+            --success: #10b981;
+            --success-deep: #059669;
+            --success-bg: #ecfdf5;
+            --success-border: #a7f3d0;
+
+            --warning: #f59e0b;
+            --warning-deep: #b45309;
+            --warning-bg: #fffbeb;
+            --warning-border: #fde68a;
+
+            --danger: #ef4444;
+            --danger-deep: #dc2626;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+
+            --review: #8b5cf6;
+            --review-deep: #6d28d9;
+            --review-bg: #f5f3ff;
+            --review-border: #ddd6fe;
+
+            --radius-xs: 6px;
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+
+            --shadow-subtle: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-card: 0 10px 28px -8px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04);
+            --shadow-btn: 0 8px 20px -6px rgba(2, 132, 199, 0.42);
+            --shadow-modal: 0 24px 50px -12px rgba(15, 23, 42, 0.28);
+
+            --transition: 0.16s ease;
+            --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-display: 'Outfit', sans-serif;
+            --font-hindi: 'Mukta', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-main);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            overscroll-behavior-y: contain;
+            touch-action: pan-x pan-y;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(186, 230, 253, 0.45) 0%, transparent 42%),
+                radial-gradient(circle at 100% 100%, rgba(199, 210, 254, 0.38) 0%, transparent 45%);
+            min-height: 100vh;
+            color: var(--text-heading);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 12px 10px 44px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Views */
+        .app-view {
+            width: 100%;
+            max-width: 1060px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        .app-view.active { display: flex; }
+
+        /* Header */
+        .portal-header {
+            width: 100%;
+            max-width: 1060px;
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-subtle);
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            user-select: none;
+        }
+
+        .brand-logo-disc {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary-soft) 0%, #e0f2fe 100%);
+            border: 1.5px solid var(--primary-border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .brand-taglines h1 {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            line-height: 1.15;
+        }
+
+        .brand-taglines p {
+            font-size: 10.5px;
+            color: var(--primary-deep);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 1px;
+        }
+
+        .header-actions-cluster {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .live-clock-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface-muted);
+            border: 1px solid var(--border-card);
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .status-indicator-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--success-bg);
+            border: 1px solid var(--success-border);
+            color: var(--success-deep);
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .status-dot-pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: gentlePulse 1.8s infinite ease-in-out;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.25); }
+        }
+
+        /* Cards */
+        .glass-card {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .glass-card.accent-top::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3.5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .compact-card {
+            max-width: 520px;
+        }
+
+        /* Buttons & Chips */
+        .btn-primary {
+            width: 100%;
+            min-height: 48px;
+            padding: 11px 18px;
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: var(--shadow-btn);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform var(--transition), opacity var(--transition);
+            user-select: none;
+        }
+        .btn-primary:active:not(:disabled) { transform: scale(0.98); }
+        .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 8px 20px -6px rgba(220, 38, 38, 0.42);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.42);
+        }
+
+        .btn-secondary {
+            background: var(--surface-muted);
+            border: 1.5px solid var(--border-card);
+            color: var(--text-body);
+            box-shadow: none;
+        }
+
+        .chip-btn {
+            background: #ffffff;
+            border: 1.2px solid var(--border-card);
+            color: var(--text-body);
+            padding: 7px 13px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all var(--transition);
+            user-select: none;
+        }
+        .chip-btn:hover { border-color: var(--primary); color: var(--primary-deep); background: var(--primary-soft); }
+        .chip-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+        .chip-btn.danger { color: var(--danger-deep); border-color: var(--danger-border); background: var(--danger-bg); }
+        .chip-btn.success { color: var(--success-deep); border-color: var(--success-border); background: var(--success-bg); }
+
+        /* Forms */
+        .form-group { margin-bottom: 14px; text-align: left; width: 100%; }
+        .field-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            margin-bottom: 6px;
+        }
+        .field-input, .field-select, .field-textarea {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 14px;
+            background: var(--surface-muted);
+            border: 1.5px solid var(--border-card);
+            border-radius: var(--radius-md);
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--text-heading);
+            outline: none;
+            transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+        }
+        .field-textarea { min-height: 95px; resize: vertical; font-family: var(--font-main); line-height: 1.5; }
+        .field-input:focus, .field-select:focus, .field-textarea:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+        .mono-field {
+            font-family: var(--font-mono);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        /* Home Grid */
+        .portal-main-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.32fr 0.88fr;
+            gap: 16px;
+        }
+
+        .metrics-quad {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .metric-cell {
+            background: var(--surface-muted);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 11px 8px;
+            text-align: center;
+        }
+        .metric-val {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+        .metric-lbl {
+            font-size: 10.5px;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .topics-cloud { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .topic-pill {
+            background: #ffffff;
+            border: 1px solid var(--border-card);
+            color: var(--text-body);
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .rule-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--surface-muted);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+        }
+        .rule-card h4 { font-size: 13px; font-weight: 800; margin-bottom: 2px; }
+        .rule-card p { font-family: var(--font-hindi), var(--font-main); font-size: 12px; color: var(--text-muted); line-height: 1.45; font-weight: 600; }
+
+        .quick-nav-dock {
+            width: 100%;
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+        .dock-card {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            box-shadow: var(--shadow-subtle);
+            transition: transform var(--transition), border-color var(--transition);
+        }
+        .dock-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .dock-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .lock-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+        .lock-pill.locked { background: var(--warning-bg); border: 1px solid var(--warning-border); color: var(--warning-deep); }
+        .lock-pill.unlocked { background: var(--success-bg); border: 1px solid var(--success-border); color: var(--success-deep); }
+
+        /* Stepper */
+        .stepper {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        .step-node { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+        .step-node.active { color: var(--primary); }
+        .step-node.done { color: var(--success-deep); }
+        .step-dot {
+            width: 26px; height: 26px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: #fff; border: 1.5px solid var(--border-card);
+            font-family: var(--font-mono); font-size: 11.5px; font-weight: 800;
+        }
+        .step-node.active .step-dot { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .step-node.done .step-dot { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); }
+        .step-line { flex: 1; height: 2px; background: var(--border-card); margin: 0 8px; }
+        .step-line.filled { background: var(--success); }
+
+        /* Live Exam Room */
+        .exam-top-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding-bottom: 12px; border-bottom: 1px solid var(--border-light);
+            margin-bottom: 12px; flex-wrap: wrap; gap: 10px;
+        }
+        .timer-pill {
+            background: linear-gradient(135deg, #0284c7, #2563eb);
+            color: #fff; font-family: var(--font-mono); font-size: 13.5px; font-weight: 800;
+            padding: 7px 14px; border-radius: var(--radius-sm); box-shadow: var(--shadow-btn);
+        }
+        .timer-pill.danger { background: linear-gradient(135deg, #ef4444, #dc2626); animation: gentlePulse 0.8s infinite; }
+
+        .progress-bar-wrap { width: 100%; height: 6px; background: var(--border-light); border-radius: var(--radius-full); overflow: hidden; margin-bottom: 12px; }
+        .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--success)); transition: width 0.25s ease; }
+
+        .palette-strip {
+            background: var(--surface-muted); border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg); padding: 10px 12px 6px; margin-bottom: 14px;
+        }
+        .palette-scroll {
+            display: flex; gap: 7px; overflow-x: auto; padding: 4px 2px 7px;
+            -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+        }
+        .pad-btn {
+            min-width: 36px; width: 36px; height: 36px; flex-shrink: 0;
+            border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 12.5px; font-weight: 800;
+            cursor: pointer; background: #fff; border: 1.5px solid var(--border-card); color: var(--text-body);
+        }
+        .pad-btn.answered { background: var(--success); border-color: var(--success-deep); color: #fff; }
+        .pad-btn.review { background: var(--review); border-color: var(--review-deep); color: #fff; }
+        .pad-btn.answered.review { background: var(--review); box-shadow: inset 0 0 0 2.5px var(--success); }
+        .pad-btn.current { background: var(--primary); border-color: var(--primary-deep); color: #fff; box-shadow: 0 0 0 3px var(--primary-glow); }
+
+        .q-text-box {
+            font-family: var(--font-hindi), var(--font-main);
+            font-size: 17px; font-weight: 700; line-height: 1.65;
+            padding: 15px 16px; background: var(--surface-muted);
+            border-left: 4px solid var(--primary); border-radius: var(--radius-md);
+            margin-bottom: 14px; user-select: none; word-break: break-word;
+        }
+
+        .opt-row {
+            display: flex; align-items: center; background: #fff;
+            border: 1.5px solid var(--border-light); border-radius: var(--radius-md);
+            padding: 12px 15px; min-height: 50px; cursor: pointer;
+            margin-bottom: 9px; user-select: none; transition: border-color 0.15s, background 0.15s;
+        }
+        .opt-row.selected { background: var(--primary-soft); border-color: var(--primary); }
+        .opt-radio {
+            width: 19px; height: 19px; border-radius: 50%; border: 2px solid var(--border-card);
+            margin-right: 12px; flex-shrink: 0; display: inline-block;
+        }
+        .opt-row.selected .opt-radio { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px #fff; }
+        .opt-text { font-family: var(--font-hindi), var(--font-main); font-size: 15px; font-weight: 600; color: var(--text-body); }
+        .opt-row.selected .opt-text { font-weight: 800; color: var(--text-heading); }
+
+        .exam-toolbar {
+            display: flex; gap: 9px; align-items: center; border-top: 1px solid var(--border-light);
+            padding-top: 14px; margin-top: 8px; flex-wrap: wrap;
+        }
+        .exam-toolbar button { min-height: 44px; padding: 10px 16px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 800; text-transform: uppercase; cursor: pointer; }
+
+        /* Response Sheet Cards */
+        .rs-q-card {
+            background: var(--surface); border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-subtle);
+            margin-bottom: 14px; width: 100%;
+        }
+        .rs-q-card.correct { border-left: 5px solid var(--success); }
+        .rs-q-card.wrong { border-left: 5px solid var(--danger); }
+        .rs-q-card.skipped { border-left: 5px solid #94a3b8; }
+
+        .rs-opt {
+            padding: 9px 12px; border-radius: var(--radius-sm); border: 1.2px solid var(--border-light);
+            background: var(--surface-muted); font-family: var(--font-hindi), var(--font-main);
+            font-size: 13.5px; font-weight: 600; margin-bottom: 6px;
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        }
+        .rs-opt.is-right { background: var(--success-bg); border-color: var(--success); color: var(--success-deep); font-weight: 800; }
+        .rs-opt.is-wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger-deep); font-weight: 800; }
+
+        .sol-box {
+            margin-top: 12px; background: #f8fafc; border: 1px dashed var(--border-card);
+            border-radius: var(--radius-md); padding: 12px 14px;
+            font-family: var(--font-hindi), var(--font-main); font-size: 13px; line-height: 1.6;
+        }
+
+        /* Official Merit Gazette Certificate */
+        .cert-canvas {
+            width: 100%; background: #ffffff; padding: 10px;
+            border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+        }
+        .cert-outer { border: 3px solid var(--primary-deep); border-radius: var(--radius-md); padding: 5px; }
+        .cert-inner { border: 1.5px solid var(--gold); border-radius: var(--radius-sm); padding: 20px 18px 16px; }
+        .gtc-table-wrap { width: 100%; overflow-x: auto; margin-top: 12px; }
+        .gtc-table { width: 100%; border-collapse: collapse; min-width: 680px; border: 1.5px solid #0f172a; }
+        .gtc-table th { border: 1.2px solid #0f172a; padding: 9px 7px; font-size: 11px; font-weight: 900; background: #f1f5f9; text-transform: uppercase; text-align: center; }
+        .gtc-table td { border: 1px solid #cbd5e1; padding: 9px 7px; font-size: 12.5px; font-weight: 600; text-align: center; }
+        .gtc-table tbody tr.top-row { background: #fffbeb; }
+        .badge-pass { background: var(--success-bg); color: var(--success-deep); border: 1px solid var(--success-border); padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 900; }
+        .badge-fail { background: var(--danger-bg); color: var(--danger-deep); border: 1px solid var(--danger-border); padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 900; }
+
+        .cert-footer {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            flex-wrap: wrap; gap: 14px; margin-top: 22px; padding-top: 12px;
+            border-top: 1px dashed var(--border-light);
+        }
+        .seal-disc {
+            width: 54px; height: 54px; border: 1.5px dashed #ea580c; border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: #fff7ed; color: #c2410c; text-align: center; line-height: 1.15;
+        }
+        .signature-block { display: flex; flex-direction: column; align-items: center; min-width: 165px; }
+        .controller-sign-img {
+            max-height: 48px; max-width: 155px; width: auto; height: auto; object-fit: contain;
+            display: block; margin-bottom: 3px; mix-blend-mode: multiply; filter: contrast(1.15);
+            user-select: none; -webkit-user-drag: none;
+        }
+        .signature-line { border-top: 1.5px solid #0f172a; width: 165px; }
+        .signature-label { font-size: 8.5px; font-weight: 900; text-transform: uppercase; margin-top: 4px; letter-spacing: 0.4px; }
+
+        /* Admin Tabs & Lists */
+        .tab-bar {
+            width: 100%; display: flex; background: var(--surface); border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg); padding: 5px; gap: 6px; overflow-x: auto; margin-bottom: 14px;
+        }
+        .tab-btn {
+            flex: 1; min-width: max-content; min-height: 40px; padding: 8px 14px;
+            background: transparent; border: 1px solid transparent; border-radius: var(--radius-md);
+            color: var(--text-muted); font-size: 12px; font-weight: 800; text-transform: uppercase;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .tab-btn.active { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary-deep); }
+
+        .roster-item {
+            background: var(--surface-muted); border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 8px;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            cursor: pointer; flex-wrap: wrap;
+        }
+        .roster-item.flagged { border-color: var(--danger); background: var(--danger-bg); }
+        .roster-item:hover { border-color: var(--primary); }
+
+        .heatmap-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 7px; margin-top: 12px; }
+        .heat-cell {
+            background: var(--surface-muted); border: 1.2px solid var(--border-card);
+            border-radius: var(--radius-sm); padding: 8px 4px; text-align: center;
+        }
+        .heat-cell.hot { background: var(--primary-soft); border-color: var(--primary); }
+
+        .intercom-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+        .presets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .preset-btn {
+            background: var(--surface-muted); border: 1.2px solid var(--border-card);
+            padding: 9px 10px; border-radius: var(--radius-sm);
+            font-family: var(--font-hindi), var(--font-main); font-size: 12px; font-weight: 700;
+            cursor: pointer; text-align: left; display: flex; align-items: center; gap: 6px;
+        }
+        .preset-btn:hover { border-color: var(--warning); background: var(--warning-bg); }
+
+        .admin-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+        /* Modals, Loader & Toast */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75);
+            display: none; justify-content: center; align-items: center;
+            padding: 16px; z-index: 99990; overflow-y: auto;
+        }
+        .modal-box {
+            background: var(--surface); border-radius: var(--radius-xl);
+            max-width: 460px; width: 100%; padding: 24px 20px; text-align: center;
+            box-shadow: var(--shadow-modal); max-height: 92vh; overflow-y: auto;
+        }
+        .modal-box.wide { max-width: 680px; text-align: left; }
+
+        #proctorWarningOverlay {
+            position: fixed; inset: 0; background: rgba(127, 29, 29, 0.9);
+            display: none; justify-content: center; align-items: center; padding: 18px; z-index: 100005;
+        }
+
+        #loadingOverlay {
+            position: fixed; inset: 0; background: rgba(255, 255, 255, 0.94);
+            display: none; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 99998; padding: 20px;
+        }
+        .spinner {
+            width: 42px; height: 42px; border: 3.5px solid var(--border-light);
+            border-top-color: var(--primary); border-radius: 50%;
+            animation: spin 0.8s linear infinite; margin-bottom: 12px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #appToast {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: #0f172a; color: #fff; padding: 10px 20px; border-radius: var(--radius-full);
+            font-size: 12.5px; font-weight: 700; z-index: 100010; display: none;
+            max-width: 92vw; text-align: center; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        @media (max-width: 820px) {
+            .portal-main-grid, .quick-nav-dock, .intercom-grid, .presets-grid, .admin-two-col {
+                grid-template-columns: 1fr;
+            }
+            .metrics-quad { grid-template-columns: repeat(2, 1fr); }
+            .heatmap-grid { grid-template-columns: repeat(5, 1fr); }
+            .exam-toolbar { display: grid; grid-template-columns: 1fr 1fr; }
+            .exam-toolbar .btn-submit-exam { grid-column: span 2; }
+        }
+
+        @media print {
+            body { background: #fff !important; padding: 0 !important; }
+            .no-print, .portal-header, #appToast, #loadingOverlay { display: none !important; }
+            .cert-canvas { box-shadow: none !important; padding: 0 !important; }
+            .controller-sign-img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            @page { size: A4 landscape; margin: 8mm; }
+        }
+    </style>
+</head>
+<body>
+    <div id="appToast"></div>
+
+    <div id="loadingOverlay">
+        <div class="spinner"></div>
+        <div id="loadingText" style="font-size:14px; font-weight:700;">Connecting to GTC Cloud Server... ⏳</div>
+    </div>
+
+    <!-- TOP HEADER -->
+    <header class="portal-header no-print" id="globalHeader">
+        <div class="brand-cluster">
+            <div class="brand-logo-disc" id="secretAdminLogo" title="Gautam Teaching Centre">🎓</div>
+            <div class="brand-taglines">
+                <h1>GAUTAM TEACHING CENTRE</h1>
+                <p id="headerSubTitle">FIREBASE CLOUD CBT SUITE • 2026</p>
+            </div>
+        </div>
+        <div class="header-actions-cluster">
+            <div class="live-clock-pill" id="liveServerClock">⏱ Syncing IST...</div>
+            <div class="status-indicator-pill" id="cloudStatusPill">
+                <span class="status-dot-pulse"></span>
+                <span>Live Cloud</span>
+            </div>
+            <button type="button" class="chip-btn" id="btnHeaderHome" style="display:none;" onclick="navigateTo('home')">← Home</button>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 1. HOME VIEW -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="app-view active">
+        <div class="portal-main-grid">
+            <div class="glass-card accent-top" style="display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                        <span style="background:var(--primary-soft); border:1px solid var(--primary-border); color:var(--primary-deep); padding:4px 10px; border-radius:8px; font-size:11px; font-weight:800; text-transform:uppercase;">
+                            ⚡ Weekly Cloud CBT
+                        </span>
+                        <span id="homeExamStatusBadge" class="lock-pill locked" style="margin:0;">⏳ Checking Schedule...</span>
+                    </div>
+
+                    <h2 id="homeTestTitle" style="font-family:var(--font-display); font-size:23px; font-weight:900; text-transform:uppercase; margin-bottom:6px;">
+                        Mathematics &amp; Logical Reasoning Test
+                    </h2>
+                    <p style="font-family:var(--font-hindi), var(--font-main); font-size:13.5px; color:var(--text-muted); line-height:1.6; margin-bottom:16px; font-weight:600;">
+                        परीक्षा पूरी तरह Google Firebase क्लाउड पर सुरक्षित है। परीक्षा के दौरान टैब बदलना वर्जित है — आपकी गतिविधि लाइव मॉनिटर हो रही है।
+                    </p>
+
+                    <div class="metrics-quad">
+                        <div class="metric-cell">
+                            <div class="metric-val" id="homeMetricQ" style="color:var(--primary);">--</div>
+                            <div class="metric-lbl">Questions</div>
+                        </div>
+                        <div class="metric-cell">
+                            <div class="metric-val" id="homeMetricDur" style="color:var(--accent);">60</div>
+                            <div class="metric-lbl">Minutes</div>
+                        </div>
+                        <div class="metric-cell">
+                            <div class="metric-val" id="homeMetricMax" style="color:var(--success-deep);">--</div>
+                            <div class="metric-lbl">Max Marks</div>
+                        </div>
+                        <div class="metric-cell">
+                            <div class="metric-val" id="homeMetricNeg" style="color:var(--danger-deep);">-0.25</div>
+                            <div class="metric-lbl">Negative</div>
+                        </div>
+                    </div>
+
+                    <div style="background:var(--surface-muted); border:1px dashed var(--border-card); border-radius:var(--radius-md); padding:12px 14px; margin-bottom:18px;">
+                        <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:var(--text-muted); text-transform:uppercase;">
+                            <span>📚 सम्मिलित अध्याय (Syllabus)</span>
+                            <span id="homeActiveTestTag" style="color:var(--primary-deep); font-family:var(--font-mono);">Syncing...</span>
+                        </div>
+                        <div class="topics-cloud" id="homeTopicsCloud">
+                            <span class="topic-pill">⏳ Loading syllabus from cloud...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="navigateTo('auth')">
+                    <span>Enter Examination Gateway</span>
+                    <span>🚀</span>
+                </button>
+            </div>
+
+            <div class="glass-card accent-top" style="display:flex; flex-direction:column; gap:10px;">
+                <h3 style="font-family:var(--font-display); font-size:15.5px; font-weight:900; text-transform:uppercase;">
+                    🛡️ Important Guidelines
+                </h3>
+                <div class="rule-card">
+                    <span style="font-size:18px;">🕒</span>
+                    <div>
+                        <h4>Sunday 8:00 AM – 11:59 AM (IST)</h4>
+                        <p>परीक्षा हर रविवार सुबह 8:00 से 11:59 बजे तक सर्वर समय (IST) पर खुलती है।</p>
+                    </div>
+                </div>
+                <div class="rule-card">
+                    <span style="font-size:18px;">👁️</span>
+                    <div>
+                        <h4>Live Proctor &amp; Instant Siren</h4>
+                        <p>15 बार से अधिक स्क्रीन बदलने पर टेस्ट स्वतः सबमिट होगा। शिक्षक तुरंत चेतावनी भेज सकते हैं।</p>
+                    </div>
+                </div>
+                <div class="rule-card">
+                    <span style="font-size:18px;">🔒</span>
+                    <div>
+                        <h4>100% Locked Answer Keys</h4>
+                        <p>उत्तर कुंजी व हल हर रविवार दोपहर 12:00 बजे (IST) के बाद ही सर्वर द्वारा अनलॉक होते हैं।</p>
+                    </div>
+                </div>
+                <div style="background:var(--primary-soft); border:1px solid var(--primary-border); border-radius:var(--radius-md); padding:10px 13px; display:flex; align-items:center; justify-content:space-between; margin-top:auto;">
+                    <div>
+                        <div style="font-size:12.5px; font-weight:800;">🔊 Speaker &amp; Siren Check</div>
+                        <div style="font-size:11px; color:var(--text-muted); font-weight:600;">चेतावनी ध्वनि जांचें</div>
+                    </div>
+                    <button type="button" class="chip-btn" onclick="playTestTone()">Test 🔔</button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="quick-nav-dock">
+            <div class="dock-card" onclick="openResultGatedView('response')">
+                <div class="dock-icon" style="background:var(--success-bg); border:1px solid var(--success-border);">📄</div>
+                <div>
+                    <h4 style="font-family:var(--font-display); font-size:13.5px; font-weight:800; text-transform:uppercase;">Response Sheet</h4>
+                    <p style="font-size:11.5px; color:var(--text-muted); font-weight:600;">उत्तरपुस्तिका व हल देखें</p>
+                    <div id="homeBadgeResp" class="lock-pill locked">⏳ Checking...</div>
+                </div>
+            </div>
+
+            <div class="dock-card" onclick="openResultGatedView('merit')">
+                <div class="dock-icon" style="background:var(--gold-soft); border:1px solid var(--gold-border);">🏆</div>
+                <div>
+                    <h4 style="font-family:var(--font-display); font-size:13.5px; font-weight:800; text-transform:uppercase;">Official Merit List</h4>
+                    <p style="font-size:11.5px; color:var(--text-muted); font-weight:600;">लाइव बोर्ड रैंक गजट</p>
+                    <div id="homeBadgeMerit" class="lock-pill locked">⏳ Checking...</div>
+                </div>
+            </div>
+
+            <div class="dock-card" onclick="navigateTo('admin')">
+                <div class="dock-icon" style="background:var(--primary-soft); border:1px solid var(--primary-border);">🛡️</div>
+                <div>
+                    <h4 style="font-family:var(--font-display); font-size:13.5px; font-weight:800; text-transform:uppercase;">Teacher Command Deck</h4>
+                    <p style="font-size:11.5px; color:var(--text-muted); font-weight:600;">पेपर अपलोड, मॉनिटर व सायरन</p>
+                    <div class="lock-pill unlocked">Teacher Login</div>
+                </div>
+            </div>
+        </nav>
+
+        <footer style="margin-top:24px; font-size:12px; color:var(--text-muted); font-weight:600; text-align:center;">
+            &copy; 2026 Gautam Teaching Centre (GTC) • Powered by Firebase Realtime Cloud
+        </footer>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2. STAGE 1: ACCESS CODE VIEW -->
+    <!-- =================================================================== -->
+    <section id="view-auth" class="app-view">
+        <div class="stepper">
+            <div class="step-node active"><div class="step-dot">1</div><span>Access Code</span></div>
+            <div class="step-line"></div>
+            <div class="step-node"><div class="step-dot">2</div><span>Login</span></div>
+            <div class="step-line"></div>
+            <div class="step-node"><div class="step-dot">3</div><span>Exam</span></div>
+        </div>
+
+        <div class="glass-card accent-top compact-card" style="text-align:center;">
+            <div style="font-size:38px; margin-bottom:8px;">🔐</div>
+            <h2 style="font-family:var(--font-display); font-size:21px; font-weight:900; text-transform:uppercase; margin-bottom:6px;">
+                Access Verification
+            </h2>
+            <p style="font-family:var(--font-hindi), var(--font-main); font-size:13.5px; color:var(--text-muted); margin-bottom:18px; font-weight:600;">
+                कृपया अपने शिक्षक द्वारा दिया गया एक्सेस कोड दर्ज करें।
+            </p>
+
+            <div style="position:relative; margin-bottom:14px;">
+                <input type="password" id="gatePassword" class="field-input mono-field" style="text-align:center; font-size:18px; letter-spacing:3px;" placeholder="ACCESS CODE" maxlength="20" autocomplete="off" onkeydown="if(event.key==='Enter') verifyStudentAccessCode()">
+                <button type="button" onclick="togglePassEye('gatePassword')" style="position:absolute; right:12px; top:50%; transform:translateY(-50%); background:none; border:none; font-size:18px; cursor:pointer;">👁️</button>
+            </div>
+
+            <div id="authErrBanner" style="display:none; background:var(--danger-bg); color:var(--danger-deep); border:1px solid var(--danger-border); padding:8px 12px; border-radius:10px; font-size:12.5px; font-weight:700; margin-bottom:14px;"></div>
+
+            <button type="button" id="btnVerifyCode" class="btn-primary" onclick="verifyStudentAccessCode()">
+                Verify &amp; Proceed 🚀
+            </button>
+
+            <div style="display:flex; justify-content:space-between; margin-top:18px; padding-top:14px; border-top:1px solid var(--border-light); font-size:12px; font-weight:700;">
+                <span style="cursor:pointer; color:var(--text-muted);" onclick="navigateTo('home')">← Portal Home</span>
+                <span style="cursor:pointer; color:var(--primary-deep);" onclick="navigateTo('admin')">🛡️ Teacher Panel</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. STAGE 2: CANDIDATE LOGIN VIEW -->
+    <!-- =================================================================== -->
+    <section id="view-login" class="app-view">
+        <div class="stepper">
+            <div class="step-node done"><div class="step-dot">✓</div><span>Access Code</span></div>
+            <div class="step-line filled"></div>
+            <div class="step-node active"><div class="step-dot">2</div><span>Login</span></div>
+            <div class="step-line"></div>
+            <div class="step-node"><div class="step-dot">3</div><span>Exam</span></div>
+        </div>
+
+        <!-- Locked Notice -->
+        <div id="loginLockedBox" class="glass-card compact-card" style="display:none; text-align:center;">
+            <div style="font-size:44px; margin-bottom:8px;">🔒</div>
+            <h2 style="font-family:var(--font-display); font-size:20px; font-weight:900; text-transform:uppercase; margin-bottom:8px;">
+                Examination Window Locked
+            </h2>
+            <p style="font-family:var(--font-hindi), var(--font-main); font-size:13.5px; color:var(--text-muted); line-height:1.6; margin-bottom:16px; font-weight:600;">
+                यह परीक्षा केवल <strong>रविवार सुबह 8:00 से 11:59 बजे (IST सर्वर समय)</strong> के बीच या शिक्षक द्वारा अनलॉक करने पर खुलती है।
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px; max-width:260px; margin:0 auto;">
+                <button type="button" class="btn-primary" onclick="navigateTo('admin')">Teacher Login / Unlock 🛡️</button>
+                <button type="button" class="btn-primary btn-secondary" onclick="navigateTo('home')">← Back to Home</button>
+            </div>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginFormBox" class="glass-card accent-top compact-card">
+            <div style="text-align:center; margin-bottom:16px;">
+                <div style="font-size:36px;">👨‍🎓</div>
+                <h2 style="font-family:var(--font-display); font-size:21px; font-weight:900; text-transform:uppercase;">Candidate Login</h2>
+                <p style="font-family:var(--font-hindi), var(--font-main); font-size:13px; color:var(--text-muted); font-weight:600;">
+                    कृपया अपना सही नाम, रोल नंबर, कक्षा और भाषा चुनें।
+                </p>
+            </div>
+
+            <form onsubmit="handleCandidateLoginSubmit(event)">
+                <div class="form-group">
+                    <label class="field-label">Student Full Name / छात्र का नाम *</label>
+                    <input type="text" id="candName" class="field-input" placeholder="e.g. Rahul Kumar" required maxlength="48" oninput="this.value=this.value.replace(/[^a-zA-Z\s\.]/g,'')">
+                </div>
+                <div class="form-group">
+                    <label class="field-label">Roll Number / अनुक्रमांक *</label>
+                    <input type="text" id="candRoll" class="field-input mono-field" placeholder="e.g. 12 or GTC-101" required maxlength="16" oninput="this.value=this.value.replace(/[^a-zA-Z0-9\-_]/g,'').toUpperCase()">
+                </div>
+                <div class="form-group">
+                    <label class="field-label">Class / कक्षा *</label>
+                    <select id="candClass" class="field-select" required>
+                        <option value="" disabled selected>-- कक्षा चुनें / Select Class --</option>
+                        <option value="Class 2">Class 2</option>
+                        <option value="Class 3">Class 3</option>
+                        <option value="Class 4">Class 4</option>
+                        <option value="Class 5">Class 5</option>
+                        <option value="Class 6">Class 6</option>
+                        <option value="Class 7">Class 7</option>
+                        <option value="Class 8">Class 8</option>
+                        <option value="Class 9">Class 9</option>
+                        <option value="Class 10">Class 10</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="field-label">Paper Language / भाषा *</label>
+                    <select id="candLang" class="field-select" required>
+                        <option value="hi">🇮🇳 हिन्दी माध्यम (Hindi Medium)</option>
+                        <option value="en">🇬🇧 English Medium</option>
+                    </select>
+                </div>
+
+                <label style="display:flex; align-items:flex-start; gap:10px; background:var(--surface-muted); border:1px solid var(--border-light); border-radius:12px; padding:11px; margin-bottom:16px; cursor:pointer; font-family:var(--font-hindi), var(--font-main); font-size:12px; font-weight:600;">
+                    <input type="checkbox" id="honorCheck" required style="width:18px; height:18px; margin-top:2px; accent-color:var(--primary);">
+                    <span><strong>सत्यनिष्ठा शपथ:</strong> मैं पूर्ण ईमानदारी से परीक्षा दूंगा और स्क्रीन/टैब नहीं बदलूंगा।</span>
+                </label>
+
+                <button type="submit" class="btn-primary">Enter Examination Room 🚀</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. STAGE 3: LIVE EXAMINATION ROOM -->
+    <!-- =================================================================== -->
+    <section id="view-exam" class="app-view">
+        <div class="glass-card accent-top">
+            <div class="exam-top-bar">
+                <div>
+                    <h2 style="font-family:var(--font-display); font-size:16.5px; font-weight:900; text-transform:uppercase;">
+                        🎓 GTC LIVE EXAMINATION ROOM
+                    </h2>
+                    <div id="examCandBadge" style="display:inline-block; margin-top:4px; background:var(--primary-soft); border:1px solid var(--primary-border); color:var(--primary-deep); padding:3px 10px; border-radius:99px; font-size:11.5px; font-weight:800;">
+                        Candidate
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <select id="examLangSwitcher" class="field-select" style="min-height:36px; width:auto; padding:5px 10px; font-size:12.5px;" onchange="switchExamLanguage(this.value)">
+                        <option value="hi">🌐 हिन्दी</option>
+                        <option value="en">🌐 English</option>
+                    </select>
+                    <div id="examTimerEl" class="timer-pill">⏱ 60:00</div>
+                </div>
+            </div>
+
+            <div class="progress-bar-wrap">
+                <div id="examProgressFill" class="progress-bar-fill"></div>
+            </div>
+
+            <div class="palette-strip">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px; font-size:11.5px; font-weight:800;">
+                    <span>🧭 Questions (<span id="examAnsweredCount">0</span> / <span id="examTotalCount">0</span> Done)</span>
+                    <span style="color:var(--text-muted); font-size:10.5px;">🔵 Active • 🟢 Done • 🟣 Review</span>
+                </div>
+                <div class="palette-scroll" id="examPaletteBox"></div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+                <div style="font-family:var(--font-display); font-size:13.5px; font-weight:800; color:var(--primary-deep); text-transform:uppercase;">
+                    Question <span id="examCurQNo">1</span> / <span id="examTotalQNo">30</span>
+                    <span style="color:var(--text-muted);"> • </span>
+                    <span id="examCurTopic" style="color:var(--accent);">General</span>
+                </div>
+                <div id="examMarkingPill" style="background:var(--surface-muted); border:1px solid var(--border-light); padding:3px 10px; border-radius:6px; font-size:11.5px; font-weight:800;">
+                    <span style="color:var(--success-deep);">+2.00</span> / <span style="color:var(--danger-deep);">-0.25</span>
+                </div>
+            </div>
+
+            <div id="examQuestionText" class="q-text-box">Loading question from Firebase...</div>
+
+            <div id="examOptionsBox"></div>
+
+            <div class="exam-toolbar">
+                <button type="button" id="btnExamPrev" class="chip-btn" onclick="examPrevQ()">← Prev</button>
+                <button type="button" id="btnExamNext" class="chip-btn" onclick="examNextQ()">Next →</button>
+                <button type="button" class="chip-btn danger" onclick="examClearOpt()">✕ Clear</button>
+                <button type="button" id="btnExamReview" class="chip-btn" style="border-color:var(--review-border); color:var(--review-deep);" onclick="examToggleReview()">⭐ Review</button>
+                <button type="button" class="btn-primary btn-submit-exam" style="width:auto; min-height:44px; margin-left:auto;" onclick="askSubmitExam()">Submit Test 🚀</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. OFFICIAL RESPONSE SHEET VIEW -->
+    <!-- =================================================================== -->
+    <section id="view-response" class="app-view">
+        <div id="respLockedBox" class="glass-card compact-card" style="display:none; text-align:center;">
+            <div style="font-size:44px; margin-bottom:8px;">🔒</div>
+            <h2 style="font-family:var(--font-display); font-size:20px; font-weight:900; text-transform:uppercase; margin-bottom:8px;">
+                Response Sheet Locked
+            </h2>
+            <p style="font-family:var(--font-hindi), var(--font-main); font-size:13.5px; color:var(--text-muted); line-height:1.6; margin-bottom:16px; font-weight:600;">
+                आधिकारिक उत्तरपुस्तिका और हल हर <strong>रविवार दोपहर 12:00 बजे (IST)</strong> के बाद खुलते हैं।
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px; max-width:260px; margin:0 auto;">
+                <button type="button" class="btn-primary" onclick="navigateTo('admin')">Teacher Login / Unlock 🛡️</button>
+                <button type="button" class="btn-primary btn-secondary" onclick="navigateTo('home')">← Back to Home</button>
+            </div>
+        </div>
+
+        <div id="respMainArea" style="width:100%; display:none;">
+            <div class="glass-card no-print" style="margin-bottom:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                    <h2 style="font-family:var(--font-display); font-size:16px; font-weight:900; text-transform:uppercase;">
+                        📄 Search Official Response Sheet
+                    </h2>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <select id="respTestSelect" class="field-select" style="min-height:36px; width:auto; padding:5px 10px; font-size:12px; display:none;" onchange="loadResponseSheetBundle()"></select>
+                        <button type="button" class="chip-btn" onclick="window.print()">🖨️ Print / PDF</button>
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <input type="text" id="respSearchInput" class="field-input" style="flex:1; min-width:200px;" placeholder="रोल नंबर या छात्र का नाम लिखें (e.g. 4 or ANSHU)..." onkeydown="if(event.key==='Enter') searchCandidateResponse()">
+                    <button type="button" class="btn-primary" style="width:auto; min-width:150px;" onclick="searchCandidateResponse()">Search 🔍</button>
+                </div>
+            </div>
+
+            <div id="respMultiMatchBox" class="glass-card no-print" style="display:none; margin-bottom:16px;">
+                <h3 style="font-size:14px; font-weight:800; margin-bottom:10px;">एक से अधिक छात्र मिले — कृपया अपना नाम चुनें:</h3>
+                <div id="respMultiMatchList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px;"></div>
+            </div>
+
+            <div id="respSheetContent" style="display:none; width:100%;">
+                <div class="glass-card accent-top" style="margin-bottom:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                        <div>
+                            <h2 id="rsCandName" style="font-family:var(--font-display); font-size:20px; font-weight:900; text-transform:uppercase;">--</h2>
+                            <div id="rsCandMeta" style="font-size:12px; font-weight:700; color:var(--text-muted); margin-top:4px;">--</div>
+                        </div>
+                        <span id="rsStatusBadge" class="badge-pass" style="font-size:13px; padding:5px 14px;">PASS</span>
+                    </div>
+                    <div class="metrics-quad" style="margin-bottom:0;">
+                        <div class="metric-cell"><div class="metric-val" id="rsScore" style="color:var(--primary);">0</div><div class="metric-lbl">Total Score</div></div>
+                        <div class="metric-cell"><div class="metric-val" id="rsCorrect" style="color:var(--success-deep);">0</div><div class="metric-lbl">Correct</div></div>
+                        <div class="metric-cell"><div class="metric-val" id="rsWrong" style="color:var(--danger-deep);">0</div><div class="metric-lbl">Wrong</div></div>
+                        <div class="metric-cell"><div class="metric-val" id="rsPct" style="color:var(--accent);">0%</div><div class="metric-lbl">Percentage</div></div>
+                    </div>
+                </div>
+
+                <div class="glass-card no-print" style="padding:10px 14px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button type="button" class="chip-btn active" id="rsFilAll" onclick="setRespFilter('ALL')">All</button>
+                        <button type="button" class="chip-btn" id="rsFilRight" onclick="setRespFilter('CORRECT')">✅ Correct</button>
+                        <button type="button" class="chip-btn" id="rsFilWrong" onclick="setRespFilter('WRONG')">❌ Wrong</button>
+                        <button type="button" class="chip-btn" id="rsFilSkip" onclick="setRespFilter('SKIPPED')">⚪ Skipped</button>
+                    </div>
+                    <select id="rsLangMode" class="field-select" style="min-height:36px; width:auto; padding:4px 10px; font-size:12px;" onchange="renderResponseCards()">
+                        <option value="bi">🌐 Hindi + English</option>
+                        <option value="hi">🇮🇳 Only Hindi</option>
+                        <option value="en">🇬🇧 Only English</option>
+                    </select>
+                </div>
+
+                <div id="respQuestionsContainer"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. OFFICIAL MERIT LIST VIEW -->
+    <!-- =================================================================== -->
+    <section id="view-merit" class="app-view">
+        <div id="meritLockedBox" class="glass-card compact-card" style="display:none; text-align:center;">
+            <div style="font-size:44px; margin-bottom:8px;">🔒</div>
+            <h2 style="font-family:var(--font-display); font-size:20px; font-weight:900; text-transform:uppercase; margin-bottom:8px;">
+                Official Merit List Locked
+            </h2>
+            <p style="font-family:var(--font-hindi), var(--font-main); font-size:13.5px; color:var(--text-muted); line-height:1.6; margin-bottom:16px; font-weight:600;">
+                आधिकारिक मेरिट लिस्ट हर <strong>रविवार दोपहर 12:00 बजे (IST)</strong> के बाद जारी होती है।
+            </p>
+            <div style="display:flex; flex-direction:column; gap:10px; max-width:260px; margin:0 auto;">
+                <button type="button" class="btn-primary" onclick="navigateTo('admin')">Teacher Login / Unlock 🛡️</button>
+                <button type="button" class="btn-primary btn-secondary" onclick="navigateTo('home')">← Back to Home</button>
+            </div>
+        </div>
+
+        <div id="meritMainArea" style="width:100%; display:none;">
+            <div class="glass-card no-print" style="padding:12px 16px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div style="display:flex; gap:8px; flex:1; min-width:220px; flex-wrap:wrap;">
+                    <input type="search" id="meritSearchInput" class="field-input" style="flex:1; min-width:170px; min-height:40px;" placeholder="🔍 Search name or roll..." oninput="renderMeritTable()">
+                    <select id="meritClassFilter" class="field-select" style="width:140px; min-height:40px; font-size:12.5px;" onchange="renderMeritTable()">
+                        <option value="ALL">All Classes</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="chip-btn" onclick="loadMeritListData()">🔄 Refresh</button>
+                    <button type="button" class="chip-btn" onclick="exportMeritCSV()">📊 CSV</button>
+                    <button type="button" class="chip-btn active" onclick="window.print()">🖨️ Print / PDF</button>
+                </div>
+            </div>
+
+            <div class="metrics-quad no-print">
+                <div class="metric-cell"><div class="metric-val" id="mStatTotal" style="color:var(--primary);">0</div><div class="metric-lbl">Candidates</div></div>
+                <div class="metric-cell"><div class="metric-val" id="mStatPass" style="color:var(--success-deep);">0</div><div class="metric-lbl">Qualified (Pass)</div></div>
+                <div class="metric-cell"><div class="metric-val" id="mStatTop" style="color:var(--gold);">0</div><div class="metric-lbl">Highest Score</div></div>
+                <div class="metric-cell"><div class="metric-val" id="mStatAvg" style="color:var(--accent);">0%</div><div class="metric-lbl">Avg Percent</div></div>
+            </div>
+
+            <div class="cert-canvas">
+                <div class="cert-outer">
+                    <div class="cert-inner">
+                        <div style="display:flex; flex-direction:column; align-items:center; text-align:center;">
+                            <div style="width:50px; height:50px; background:#0f172a; border:2px solid #f59e0b; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; margin-bottom:6px;">
+                                <span style="color:#f59e0b; font-size:7px;">★</span>
+                                <span style="color:#fde68a; font-family:var(--font-display); font-size:12.5px; font-weight:900; letter-spacing:1.2px;">GTC</span>
+                                <span style="color:#f59e0b; font-size:7px;">★</span>
+                            </div>
+                            <h2 style="font-family:var(--font-display); font-size:22px; font-weight:900; text-transform:uppercase;">GTC EXAMINATION BOARD</h2>
+                            <p style="font-size:12.5px; font-weight:700; color:var(--text-muted);">Official Board Evaluation Gazette</p>
+                            <div id="meritRibbonTitle" style="font-family:var(--font-display); font-size:11.5px; font-weight:900; color:#92400e; background:var(--gold-soft); border:1px solid var(--gold-border); padding:4px 14px; border-radius:6px; margin-top:6px; text-transform:uppercase;">
+                                GTC ACADEMIC ASSESSMENT RESULT — OFFICIAL MERIT LIST
+                            </div>
+                        </div>
+
+                        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; font-weight:800; margin-top:14px; border-top:1.5px dashed var(--border-card); padding-top:8px;">
+                            <div>Test ID: <span id="meritDispTestId">--</span> • Date: <span id="meritDispDate">--</span></div>
+                            <div>Total Candidates Evaluated: <span id="meritDispCount">0</span></div>
+                        </div>
+
+                        <div class="gtc-table-wrap">
+                            <table class="gtc-table">
+                                <thead>
+                                    <tr>
+                                        <th>GTC Rank</th>
+                                        <th>Student Name</th>
+                                        <th>Roll No</th>
+                                        <th>Class</th>
+                                        <th>Total Score</th>
+                                        <th>Correct / Wrong</th>
+                                        <th>Percentage</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="meritTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="cert-footer">
+                            <div style="display:flex; flex-direction:column; align-items:center;">
+                                <div class="seal-disc">
+                                    <span style="font-size:7px; font-weight:900;">GTC EXAM</span>
+                                    <span style="font-size:6px; font-weight:800;">OFFICIAL SEAL</span>
+                                    <span style="font-size:7px; font-weight:900;">2026</span>
+                                </div>
+                                <span style="font-size:8px; font-weight:900; margin-top:3px;">BOARD VERIFIED</span>
+                            </div>
+
+                            <div style="font-size:9px; font-weight:800; color:var(--text-muted); text-transform:uppercase; text-align:center;">
+                                AUTO-GENERATED FROM FIREBASE CLOUD • REF-ID: GTC/EVAL/2026
+                            </div>
+
+                            <div class="signature-block">
+                                <img src="images/sign.png" alt="Controller of Examinations Signature" class="controller-sign-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='sign.png';}else{this.style.display='none';}">
+                                <div class="signature-line"></div>
+                                <span class="signature-label">CONTROLLER OF EXAMINATIONS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. TEACHER COMMAND CENTER (FIREBASE AUTH PROTECTED) -->
+    <!-- =================================================================== -->
+    <section id="view-admin" class="app-view">
+        <!-- Firebase Auth Login Gate -->
+        <div id="adminLoginCard" class="glass-card accent-top compact-card" style="text-align:center;">
+            <div style="font-size:40px; margin-bottom:8px;">🛡️</div>
+            <h2 style="font-family:var(--font-display); font-size:21px; font-weight:900; text-transform:uppercase; margin-bottom:6px;">
+                Teacher Command Login
+            </h2>
+            <p style="font-family:var(--font-hindi), var(--font-main); font-size:13px; color:var(--text-muted); margin-bottom:18px; font-weight:600;">
+                Firebase Authentication में बनाया गया अपना Teacher Email और Password दर्ज करें:
+            </p>
+            <form onsubmit="handleAdminFirebaseLogin(event)">
+                <div class="form-group">
+                    <label class="field-label">Teacher Email</label>
+                    <input type="email" id="adminEmailInput" class="field-input" placeholder="admin@gtc.com" value="admin@gtc.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="field-label">Password</label>
+                    <input type="password" id="adminPassInput" class="field-input" placeholder="Enter Teacher Password" required>
+                </div>
+                <div id="adminLoginErr" style="display:none; background:var(--danger-bg); color:var(--danger-deep); border:1px solid var(--danger-border); padding:8px; border-radius:8px; font-size:12px; font-weight:700; margin-bottom:12px;"></div>
+                <button type="submit" id="btnAdminSignIn" class="btn-primary">Sign In to Command Center 🚀</button>
+            </form>
+        </div>
+
+        <!-- Authorized Command Dashboard -->
+        <div id="adminDashboard" style="width:100%; display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                <div style="font-size:12.5px; font-weight:800; color:var(--success-deep); background:var(--success-bg); border:1px solid var(--success-border); padding:5px 12px; border-radius:99px;">
+                    🟢 Signed in: <span id="adminSignedEmail">admin@gtc.com</span>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="chip-btn" onclick="openResultGatedView('merit')">🏆 Merit List</button>
+                    <button type="button" class="chip-btn" onclick="openResultGatedView('response')">📄 Response Sheet</button>
+                    <button type="button" class="chip-btn danger" onclick="handleAdminSignOut()">🔒 Sign Out</button>
+                </div>
+            </div>
+
+            <div class="metrics-quad">
+                <div class="metric-cell"><div class="metric-val" id="admStatOnline" style="color:var(--primary);">0</div><div class="metric-lbl">Live Active</div></div>
+                <div class="metric-cell" style="background:var(--danger-bg); border-color:var(--danger-border);"><div class="metric-val" id="admStatAlerts" style="color:var(--danger-deep);">0</div><div class="metric-lbl">Tab Alerts 🚨</div></div>
+                <div class="metric-cell"><div class="metric-val" id="admStatSubs" style="color:var(--success-deep);">0</div><div class="metric-lbl">Submitted</div></div>
+                <div class="metric-cell"><div class="metric-val" id="admStatQs" style="color:var(--accent);">0</div><div class="metric-lbl">Cloud Questions</div></div>
+            </div>
+
+            <nav class="tab-bar">
+                <button type="button" class="tab-btn active" id="admTabPaper" onclick="switchAdminTab('paper')">📚 Paper &amp; Control</button>
+                <button type="button" class="tab-btn" id="admTabRoster" onclick="switchAdminTab('roster')">📡 Live &amp; Siren</button>
+                <button type="button" class="tab-btn" id="admTabSubs" onclick="switchAdminTab('subs')">📊 Submissions</button>
+                <button type="button" class="tab-btn" id="admTabHeat" onclick="switchAdminTab('heat')">🗺️ Q-Heatmap</button>
+                <button type="button" class="tab-btn" id="admTabLogs" onclick="switchAdminTab('logs')">📜 Logs</button>
+            </nav>
+
+            <!-- ADMIN TAB 1: PAPER & LIVE CONTROL -->
+            <div id="admViewPaper" style="display:flex; flex-direction:column; gap:14px;">
+                <div class="glass-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                        <h3 style="font-family:var(--font-display); font-size:15.5px; font-weight:900; text-transform:uppercase;">
+                            🎛️ Exam Schedule &amp; Lock Control
+                        </h3>
+                        <button type="button" class="chip-btn active" onclick="createFreshSundayTestId()">🆕 New Sunday Test ID</button>
+                    </div>
+
+                    <div class="admin-two-col">
+                        <div class="form-group">
+                            <label class="field-label">Active Test ID (New ID = Fresh Blank Exam!)</label>
+                            <input type="text" id="cfgTestId" class="field-input mono-field" placeholder="TEST_2026_12_06">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Exam Title</label>
+                            <input type="text" id="cfgTitle" class="field-input" value="Mathematics & Logical Reasoning CBT">
+                        </div>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px;">
+                        <div class="form-group">
+                            <label class="field-label">Student Access Code</label>
+                            <input type="text" id="cfgAccessCode" class="field-input mono-field" value="GK77">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Duration (Mins)</label>
+                            <input type="number" id="cfgDuration" class="field-input" value="60" min="5" max="180">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Marks (+ Correct)</label>
+                            <input type="number" id="cfgPosMarks" class="field-input" value="2" step="0.5">
+                        </div>
+                        <div class="form-group">
+                            <label class="field-label">Negative (- Wrong)</label>
+                            <input type="number" id="cfgNegMarks" class="field-input" value="-0.25" step="0.05">
+                        </div>
+                    </div>
+
+                    <div style="background:var(--surface-muted); border:1px solid var(--border-light); border-radius:12px; padding:12px; margin-bottom:14px;">
+                        <div style="font-size:11.5px; font-weight:800; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">
+                            🔓 Live Access Mode (Enforced by Firebase Security Rules)
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" class="chip-btn" id="modeBtnAuto" onclick="setSchedulePreset('AUTO_SUNDAY')">🕒 Auto Sunday (8–12 Exam, 12+ Result)</button>
+                            <button type="button" class="chip-btn" id="modeBtnExam" onclick="setSchedulePreset('EXAM_OPEN')">🟢 Open Exam Now</button>
+                            <button type="button" class="chip-btn" id="modeBtnResult" onclick="setSchedulePreset('RESULT_OPEN')">🏆 Open Result &amp; Key Now</button>
+                            <button type="button" class="chip-btn" id="modeBtnLock" onclick="setSchedulePreset('ALL_LOCKED')">🔒 Lock Everything</button>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-primary btn-success" onclick="saveExamSettingsToFirebase()">
+                        💾 Save Settings &amp; Activate Test Live
+                    </button>
+                </div>
+
+                <!-- Question Bank Manager (ZERO Questions in GitHub Source!) -->
+                <div class="glass-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                        <h3 style="font-family:var(--font-display); font-size:15.5px; font-weight:900; text-transform:uppercase;">
+                            📚 Cloud Question Bank (<span id="admQBankCount">0</span> Questions)
+                        </h3>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <label class="chip-btn active" style="cursor:pointer;">
+                                📁 Upload questions.js / .json
+                                <input type="file" id="qFileInput" accept=".js,.json,.txt" style="display:none;" onchange="handleQuestionFileImport(event)">
+                            </label>
+                            <button type="button" class="chip-btn" onclick="openPasteImportModal()">📋 Paste Code/JSON</button>
+                            <button type="button" class="chip-btn success" onclick="openQuestionEditorModal(-1)">➕ Add Question</button>
+                            <button type="button" class="chip-btn" onclick="downloadQuestionBackup()">📥 Backup JSON</button>
+                        </div>
+                    </div>
+
+                    <p style="font-family:var(--font-hindi), var(--font-main); font-size:12.5px; color:var(--text-muted); margin-bottom:12px; font-weight:600;">
+                        💡 <b>100% Secure:</b> यहाँ अपलोड किए गए प्रश्न सीधे Firebase में दो भागों में बंट जाते हैं — छात्रों को केवल प्रश्न दिखते हैं, और <b>Answer Key + Solution</b> 12 बजे तक Google सर्वर पर लॉक रहता है!
+                    </p>
+
+                    <div id="admQuestionList" style="max-height:400px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">
+                        <p style="text-align:center; color:var(--text-muted); padding:20px; font-size:13px; font-weight:600;">
+                            इस Test ID में अभी कोई प्रश्न नहीं है। ऊपर "📁 Upload questions.js" या "➕ Add Question" पर क्लिक करें।
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 2: LIVE ROSTER & INSTANT SIREN -->
+            <div id="admViewRoster" style="display:none; flex-direction:column; gap:14px;">
+                <div class="glass-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                        <h3 style="font-family:var(--font-display); font-size:15px; font-weight:900; text-transform:uppercase;">
+                            📡 Real-Time Active Students
+                        </h3>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="chip-btn" id="btnToggleBeep" onclick="toggleAdminBeep()">🔔 Beep: ON</button>
+                            <button type="button" class="chip-btn danger" onclick="playPoliceSiren()">🚨 Test Siren</button>
+                            <button type="button" class="chip-btn" onclick="clearLiveRosterNode()">🧹 Clear Roster</button>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+                        <input type="text" id="admRosterSearch" class="field-input" style="flex:1; min-height:40px;" placeholder="🔍 Filter online students..." oninput="renderAdminRoster()">
+                        <button type="button" class="chip-btn active" id="rfAll" onclick="setAdminRosterFilter('ALL')">All</button>
+                        <button type="button" class="chip-btn" id="rfAlert" onclick="setAdminRosterFilter('ALERT')">🚨 Alerts</button>
+                        <button type="button" class="chip-btn" id="rfOnline" onclick="setAdminRosterFilter('ONLINE')">🟢 Online</button>
+                    </div>
+
+                    <div id="admRosterList" style="max-height:360px; overflow-y:auto;"></div>
+                </div>
+
+                <div class="glass-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                        <h3 style="font-family:var(--font-display); font-size:15px; font-weight:900; text-transform:uppercase;">
+                            📢 Instant Intercom &amp; Police Siren (0.5s Delivery)
+                        </h3>
+                        <button type="button" class="chip-btn danger" onclick="document.getElementById('admWarnRoll').value='ALL'; showToast('📢 Target: ALL Students')">
+                            📢 Target ALL
+                        </button>
+                    </div>
+
+                    <div class="intercom-grid">
+                        <div>
+                            <div class="form-group">
+                                <label class="field-label">Target Roll Number (or ALL)</label>
+                                <input type="text" id="admWarnRoll" class="field-input mono-field" placeholder="E.G. 12 OR ALL" oninput="this.value=this.value.toUpperCase()">
+                            </div>
+                            <div class="form-group">
+                                <label class="field-label">Warning Message / चेतावनी</label>
+                                <input type="text" id="admWarnMsg" class="field-input" placeholder="चेतावनी संदेश लिखें...">
+                            </div>
+                            <div class="form-group">
+                                <label class="field-label">Sound Style</label>
+                                <select id="admWarnSound" class="field-select">
+                                    <option value="siren">🚨 Police Siren + Hindi Voice</option>
+                                    <option value="voice">🗣️ Hindi Voice + Chime</option>
+                                    <option value="chime">🔔 Urgent Beep + Voice</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn-primary btn-danger" onclick="dispatchInstantWarning()">
+                                Dispatch Warning Instantly 🚨
+                            </button>
+                        </div>
+
+                        <div>
+                            <label class="field-label" style="margin-bottom:8px;">One-Tap Presets</label>
+                            <div class="presets-grid">
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('अपनी नज़रें स्क्रीन पर रखें, इधर-उधर देखना सख्त मना है!')">👀 स्क्रीन पर ध्यान दो!</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('बातचीत ना करें, आप शिक्षक की लाइव निगरानी में हैं!')">🗣️ बातचीत मत करो!</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('टैब या ऐप बदलना बंद करें, अन्यथा परीक्षा स्वतः सबमिट हो जाएगी!')">📱 टैब मत बदलो!</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('अंतिम चेतावनी! संदिग्ध गतिविधि पकड़ी गई है!')">🚨 अंतिम चेतावनी!</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('परीक्षा समाप्त होने में केवल 5 मिनट शेष हैं!')">⏰ 5 मिनट शेष!</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('सभी उत्तर जांच लें और अपना टेस्ट सबमिट करें!')">📝 टेस्ट सबमिट करें!</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN TAB 3: SUBMISSIONS -->
+            <div id="admViewSubs" class="glass-card" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+                    <h3 style="font-family:var(--font-display); font-size:15px; font-weight:900; text-transform:uppercase;">
+                        📊 Live Cloud Submissions (Auto-Scored)
+                    </h3>
+                    <button type="button" class="chip-btn" onclick="exportAdminSubsCSV()">📥 Export CSV</button>
+                </div>
+                <div id="admSubsList" style="max-height:460px; overflow-y:auto;"></div>
+            </div>
+
+            <!-- ADMIN TAB 4: HEATMAP -->
+            <div id="admViewHeat" class="glass-card" style="display:none;">
+                <h3 style="font-family:var(--font-display); font-size:15px; font-weight:900; text-transform:uppercase; margin-bottom:6px;">
+                    🗺️ Live Question Cluster Heatmap
+                </h3>
+                <p style="font-family:var(--font-hindi), var(--font-main); font-size:12.5px; color:var(--text-muted); font-weight:600;">
+                    वर्तमान में कितने छात्र किस प्रश्न पर हैं:
+                </p>
+                <div class="heatmap-grid" id="admHeatmapGrid"></div>
+            </div>
+
+            <!-- ADMIN TAB 5: LOGS -->
+            <div id="admViewLogs" class="glass-card" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <h3 style="font-family:var(--font-display); font-size:15px; font-weight:900; text-transform:uppercase;">📜 Session Audit Logs</h3>
+                    <button type="button" class="chip-btn" onclick="adminLogs=[]; renderAdminLogs();">Clear</button>
+                </div>
+                <div id="admLogsList" style="max-height:400px; overflow-y:auto;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MODALS & OVERLAYS -->
+    <!-- =================================================================== -->
+
+    <!-- Live Teacher Proctor Warning Overlay -->
+    <div id="proctorWarningOverlay">
+        <div class="modal-box" style="border:3px solid var(--danger);">
+            <div style="font-size:46px; margin-bottom:8px;">🚨</div>
+            <h3 style="font-family:var(--font-display); font-size:20px; font-weight:900; color:var(--danger-deep); text-transform:uppercase; margin-bottom:8px;">
+                Live Teacher Warning!
+            </h3>
+            <p id="proctorWarnMessage" style="font-family:var(--font-hindi), var(--font-main); font-size:15.5px; font-weight:700; background:var(--danger-bg); border:1px solid var(--danger-border); border-radius:12px; padding:14px; margin-bottom:18px; line-height:1.6;"></p>
+            <button type="button" class="btn-primary btn-danger" onclick="dismissProctorWarning()">
+                ठीक है, समझ गया / I Understand ✓
+            </button>
+        </div>
+    </div>
+
+    <!-- Generic Confirmation / Alert Dialog -->
+    <div id="dialogModal" class="modal-overlay">
+        <div class="modal-box">
+            <div id="dlgIcon" style="font-size:38px; margin-bottom:6px;">⚠️</div>
+            <h3 id="dlgTitle" style="font-family:var(--font-display); font-size:18px; font-weight:900; text-transform:uppercase; margin-bottom:8px;">Confirm</h3>
+            <p id="dlgMsg" style="font-family:var(--font-hindi), var(--font-main); font-size:14px; color:var(--text-body); line-height:1.6; margin-bottom:18px; font-weight:600;"></p>
+            <div style="display:flex; gap:10px;">
+                <button type="button" id="dlgOkBtn" class="btn-primary" style="flex:1;">OK / Confirm ✓</button>
+                <button type="button" id="dlgCancelBtn" class="btn-primary btn-secondary" style="flex:0.7;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Paste Questions Import Modal -->
+    <div id="pasteImportModal" class="modal-overlay">
+        <div class="modal-box wide">
+            <h3 style="font-family:var(--font-display); font-size:17px; font-weight:900; text-transform:uppercase; margin-bottom:6px;">
+                📋 Paste questions.js or JSON Array
+            </h3>
+            <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:10px; font-weight:600;">
+                अपनी पुरानी <code>questions.js</code> का पूरा कोड या JSON array यहाँ पेस्ट करें और "Upload to Firebase" दबाएं:
+            </p>
+            <textarea id="pasteImportText" class="field-textarea" style="min-height:220px; font-family:var(--font-mono); font-size:12px;" placeholder="const questions = [ ... ];  OR  [ { id: 1, ... } ]"></textarea>
+            <div style="display:flex; gap:10px; margin-top:12px;">
+                <button type="button" class="btn-primary btn-success" onclick="processPastedQuestionBank()">🚀 Parse &amp; Upload to Firebase</button>
+                <button type="button" class="btn-primary btn-secondary" style="width:auto; padding:0 18px;" onclick="closeModal('pasteImportModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Single Question Visual Editor Modal -->
+    <div id="qEditorModal" class="modal-overlay">
+        <div class="modal-box wide">
+            <h3 id="qEdTitle" style="font-family:var(--font-display); font-size:17px; font-weight:900; text-transform:uppercase; margin-bottom:12px;">
+                ➕ Add / Edit Question
+            </h3>
+            <input type="hidden" id="qEdIndex" value="-1">
+            <div class="admin-two-col">
+                <div class="form-group">
+                    <label class="field-label">Topic</label>
+                    <input type="text" id="qEdTopic" class="field-input" placeholder="e.g. प्रतिशत (Percentage)">
+                </div>
+                <div class="form-group">
+                    <label class="field-label">Correct Answer *</label>
+                    <select id="qEdAnswer" class="field-select">
+                        <option value="(a)">(a)</option>
+                        <option value="(b)">(b)</option>
+                        <option value="(c)">(c)</option>
+                        <option value="(d)">(d)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="field-label">Question (Hindi) *</label>
+                <textarea id="qEdQHi" class="field-textarea" style="min-height:65px;"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="field-label">Question (English)</label>
+                <textarea id="qEdQEn" class="field-textarea" style="min-height:55px;"></textarea>
+            </div>
+            <div class="admin-two-col">
+                <div class="form-group"><label class="field-label">Option (a) Hindi *</label><input type="text" id="qEdOptHi0" class="field-input"></div>
+                <div class="form-group"><label class="field-label">Option (b) Hindi *</label><input type="text" id="qEdOptHi1" class="field-input"></div>
+                <div class="form-group"><label class="field-label">Option (c) Hindi *</label><input type="text" id="qEdOptHi2" class="field-input"></div>
+                <div class="form-group"><label class="field-label">Option (d) Hindi *</label><input type="text" id="qEdOptHi3" class="field-input"></div>
+            </div>
+            <div class="admin-two-col">
+                <div class="form-group"><label class="field-label">Option (a) English</label><input type="text" id="qEdOptEn0" class="field-input"></div>
+                <div class="form-group"><label class="field-label">Option (b) English</label><input type="text" id="qEdOptEn1" class="field-input"></div>
+                <div class="form-group"><label class="field-label">Option (c) English</label><input type="text" id="qEdOptEn2" class="field-input"></div>
+                <div class="form-group"><label class="field-label">Option (d) English</label><input type="text" id="qEdOptEn3" class="field-input"></div>
+            </div>
+            <div class="form-group">
+                <label class="field-label">Formula (Hindi/English)</label>
+                <input type="text" id="qEdFormula" class="field-input">
+            </div>
+            <div class="form-group">
+                <label class="field-label">Step-by-Step Solution (Hindi)</label>
+                <textarea id="qEdSolHi" class="field-textarea" style="min-height:65px;"></textarea>
+            </div>
+            <div class="form-group">
+                <label class="field-label">Shortcut Trick</label>
+                <input type="text" id="qEdTrick" class="field-input">
+            </div>
+            <div style="display:flex; gap:10px; margin-top:10px;">
+                <button type="button" class="btn-primary btn-success" onclick="saveSingleEditedQuestion()">💾 Save Question to Firebase</button>
+                <button type="button" class="btn-primary btn-secondary" style="width:auto; padding:0 18px;" onclick="closeModal('qEditorModal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- FIREBASE MODULAR APP ENGINE -->
+    <!-- =================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getDatabase, ref, get, set, update, remove, onValue, off, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        // 1. FIREBASE CONFIGURATION (Your Live GTC Project)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCbica55QFAl7Lo7g-6G0PyZF0k0gGlJQ8",
+            authDomain: "gtc-exam-portal-8d21d.firebaseapp.com",
+            databaseURL: "https://gtc-exam-portal-8d21d-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "gtc-exam-portal-8d21d",
+            storageBucket: "gtc-exam-portal-8d21d.firebasestorage.app",
+            messagingSenderId: "1082801832374",
+            appId: "1:1082801832374:web:4206318bb4e7a710e98117"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        // 2. GLOBAL APP STATE
+        let serverTimeOffsetMs = 0;
+        let currentUser = null; // Firebase Teacher Auth User
+        let activeMeta = null;  // meta/activeTest from Firebase
+        let currentRoute = "home";
+
+        // Auth Lockout State
+        let failedCodeAttempts = 0;
+        let codeLockoutUntil = 0;
+
+        // Live Exam State
+        let examQuestions = [];
+        let examUserAnswers = []; // -1 = skipped, 0..3 = selected
+        let examReviews = [];
+        let examQTimes = [];
+        let examCurIdx = 0;
+        let examQStartTs = Date.now();
+        let examStartTs = Date.now();
+        let examTimeLeftSec = 3600;
+        let examTimerHandle = null;
+        let examHeartbeatHandle = null;
+        let examTabSwitches = 0;
+        let examSubmitted = false;
+        let examLang = "hi";
+        let examCand = { name: "", roll: "", className: "", key: "" };
+        let examWarnUnsubPersonal = null;
+        let examWarnUnsubAll = null;
+        let handledWarnIds = new Set();
+
+        // Response Sheet & Merit State
+        let rsPublicQs = [];
+        let rsAnswerKey = [];
+        let rsSubmissionsMap = {};
+        let rsCurrentSub = null;
+        let rsFilterMode = "ALL";
+        let meritRecords = [];
+
+        // Admin Live Listeners State
+        let admRosterUnsub = null;
+        let admSubsUnsub = null;
+        let admRosterData = {};
+        let admSubsData = {};
+        let admQBankCombined = []; // [{...public, ...answerKey}]
+        let admRosterFilter = "ALL";
+        let admBeepEnabled = true;
+        let admPrevAlertCount = 0;
+        let adminLogs = [];
+        let selectedScheduleMode = "AUTO_SUNDAY";
+        let selectedExamOpen = false;
+        let selectedResultOpen = false;
+
+        // Shared Audio Context (Mobile Unlocked)
+        let sharedAudioCtx = null;
+
+        // ===================================================================
+        // 3. SERVER TIME & SCHEDULE ENGINE (Immune to Phone Clock Hack)
+        // ===================================================================
+        onValue(ref(db, ".info/serverTimeOffset"), (snap) => {
+            serverTimeOffsetMs = Number(snap.val()) || 0;
+            updateScheduleBadges();
+        });
+
+        function getRealServerNowMs() {
+            return Date.now() + serverTimeOffsetMs;
+        }
+
+        function getISTWindowFlags() {
+            const nowMs = getRealServerNowMs();
+            // Exact same formula as Firebase Security Rules!
+            const msSinceSunMidnight = ((nowMs - 239400000) % 604800000 + 604800000) % 604800000;
+            const autoExamOpen = msSinceSunMidnight >= 28800000 && msSinceSunMidnight < 43200000;   // Sun 8 AM - 12 PM
+            const autoResultOpen = msSinceSunMidnight >= 43200000 && msSinceSunMidnight < 86400000; // Sun 12 PM - 11:59 PM
+
+            const mode = (activeMeta && activeMeta.scheduleMode) || "AUTO_SUNDAY";
+            const examOpen = Boolean(currentUser) || (activeMeta && activeMeta.examOpen === true) || (mode === "AUTO_SUNDAY" && autoExamOpen);
+            const resultOpen = Boolean(currentUser) || (activeMeta && activeMeta.resultOpen === true) || (mode === "AUTO_SUNDAY" && autoResultOpen);
+            return { examOpen, resultOpen, mode };
+        }
+
+        function startLiveISTClock() {
+            function tick() {
+                const el = document.getElementById("liveServerClock");
+                if (!el) return;
+                const d = new Date(getRealServerNowMs());
+                const tStr = d.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour12: true });
+                el.textContent = `⏱ IST ${tStr}`;
+            }
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        // ===================================================================
+        // 4. REAL-TIME METADATA & AUTH LISTENERS
+        // ===================================================================
+        onValue(ref(db, "meta/activeTest"), (snap) => {
+            activeMeta = snap.val();
+            renderHomeMetadata();
+            updateScheduleBadges();
+            if (currentUser && currentRoute === "admin") {
+                populateAdminConfigForm();
+                loadAdminActiveTestData();
+            }
+        });
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            updateScheduleBadges();
+            if (user) {
+                document.getElementById("adminSignedEmail").textContent = user.email || "Teacher";
+                document.getElementById("adminLoginCard").style.display = "none";
+                document.getElementById("adminDashboard").style.display = "block";
+                populateAdminConfigForm();
+                loadAdminActiveTestData();
+            } else {
+                detachAdminListeners();
+                document.getElementById("adminLoginCard").style.display = "block";
+                document.getElementById("adminDashboard").style.display = "none";
+            }
+        });
+
+        function renderHomeMetadata() {
+            const qEl = document.getElementById("homeMetricQ");
+            const durEl = document.getElementById("homeMetricDur");
+            const maxEl = document.getElementById("homeMetricMax");
+            const negEl = document.getElementById("homeMetricNeg");
+            const titleEl = document.getElementById("homeTestTitle");
+            const tagEl = document.getElementById("homeActiveTestTag");
+            const cloudEl = document.getElementById("homeTopicsCloud");
+
+            if (!activeMeta || !activeMeta.testId) {
+                titleEl.textContent = "GTC Cloud Examination Portal";
+                qEl.textContent = "0";
+                maxEl.textContent = "0";
+                tagEl.textContent = "No Active Paper Yet";
+                cloudEl.innerHTML = `<span class="topic-pill">⚙️ Teacher Panel से पहला पेपर अपलोड करें</span>`;
+                return;
+            }
+
+            const qCount = Number(activeMeta.questionCount) || 0;
+            const posM = Number(activeMeta.marksPerCorrect) || 2;
+            const negM = Number(activeMeta.negativeMarks ?? -0.25);
+
+            titleEl.textContent = activeMeta.title || "Mathematics & Logical Reasoning Test";
+            qEl.textContent = qCount;
+            durEl.textContent = Number(activeMeta.durationMinutes) || 60;
+            maxEl.textContent = qCount * posM;
+            negEl.textContent = negM;
+            tagEl.textContent = activeMeta.testId;
+
+            const topics = Array.isArray(activeMeta.topics) ? activeMeta.topics : [];
+            if (topics.length > 0) {
+                cloudEl.innerHTML = topics.map(t => `<span class="topic-pill">📘 ${escapeHtml(t)}</span>`).join("");
+            } else {
+                cloudEl.innerHTML = `<span class="topic-pill">📘 General CBT Assessment</span>`;
+            }
+        }
+
+        function updateScheduleBadges() {
+            const { examOpen, resultOpen } = getISTWindowFlags();
+            const examBadge = document.getElementById("homeExamStatusBadge");
+            const respBadge = document.getElementById("homeBadgeResp");
+            const meritBadge = document.getElementById("homeBadgeMerit");
+
+            if (examBadge) {
+                if (!activeMeta || !activeMeta.testId) {
+                    examBadge.className = "lock-pill locked";
+                    examBadge.textContent = "⚙️ Setup Pending";
+                } else {
+                    examBadge.className = examOpen ? "lock-pill unlocked" : "lock-pill locked";
+                    examBadge.textContent = examOpen ? "🟢 Exam Open Now" : "🔒 Sun 8 AM–12 PM IST";
+                }
+            }
+            if (respBadge) {
+                respBadge.className = resultOpen ? "lock-pill unlocked" : "lock-pill locked";
+                respBadge.textContent = resultOpen ? "🟢 Unlocked" : "🔒 Sun 12 PM IST";
+            }
+            if (meritBadge) {
+                meritBadge.className = resultOpen ? "lock-pill unlocked" : "lock-pill locked";
+                meritBadge.textContent = resultOpen ? "🟢 Unlocked" : "🔒 Sun 12 PM IST";
+            }
+        }
+
+        // ===================================================================
+        // 5. ROUTER (Single-File Clean Navigation)
+        // ===================================================================
+        function navigateTo(route, paramRoll = "") {
+            if (currentRoute === "exam" && !examSubmitted && route !== "exam") {
+                showToast("⚠️ परीक्षा चल रही है! कृपया पहले टेस्ट सबमिट करें।");
+                return;
+            }
+
+            currentRoute = route;
+            document.querySelectorAll(".app-view").forEach(v => v.classList.remove("active"));
+            const targetEl = document.getElementById(`view-${route}`);
+            if (targetEl) targetEl.classList.add("active");
+
+            const btnHome = document.getElementById("btnHeaderHome");
+            if (btnHome) btnHome.style.display = (route === "home" || route === "exam") ? "none" : "inline-flex";
+
+            if (window.location.hash !== `#${route}`) {
+                history.replaceState(null, "", `#${route}`);
+            }
+            window.scrollTo({ top: 0, behavior: "instant" });
+
+            if (route === "login") initLoginView();
+            if (route === "response") initResponseView(paramRoll);
+            if (route === "merit") initMeritView();
+            if (route === "admin" && currentUser) {
+                populateAdminConfigForm();
+                loadAdminActiveTestData();
+            }
+        }
+
+        function openResultGatedView(viewName, paramRoll = "") {
+            navigateTo(viewName, paramRoll);
+        }
+
+        // ===================================================================
+        // 6. STAGE 1 & STAGE 2 (ACCESS CODE + CANDIDATE LOGIN)
+        // ===================================================================
+        function verifyStudentAccessCode() {
+            const now = Date.now();
+            if (now < codeLockoutUntil) {
+                const left = Math.ceil((codeLockoutUntil - now) / 1000);
+                showToast(`⏳ कृपया ${left} सेकंड प्रतीक्षा करें!`);
+                return;
+            }
+
+            const input = document.getElementById("gatePassword");
+            const errEl = document.getElementById("authErrBanner");
+            const entered = (input.value || "").trim().toUpperCase();
+            if (!entered) {
+                showToast("⚠️ कृपया एक्सेस कोड दर्ज करें!");
+                return;
+            }
+
+            const expectedHash = (activeMeta && activeMeta.accessCodeHash) ? activeMeta.accessCodeHash : btoa("GK77");
+            let ok = false;
+            try { ok = (btoa(entered) === expectedHash); } catch (e) {}
+
+            if (ok) {
+                failedCodeAttempts = 0;
+                errEl.style.display = "none";
+                sessionStorage.setItem("gtc_code_ok", "1");
+                playTestTone();
+                showToast("✅ Access Verified!");
+                navigateTo("login");
+            } else {
+                failedCodeAttempts++;
+                errEl.textContent = `❌ अमान्य एक्सेस कोड! (प्रयास ${failedCodeAttempts}/5)`;
+                errEl.style.display = "block";
+                input.value = "";
+                input.focus();
+                if (failedCodeAttempts >= 5) {
+                    codeLockoutUntil = Date.now() + 30000;
+                    failedCodeAttempts = 0;
+                    errEl.textContent = "⏳ 5 गलत प्रयास! कृपया 30 सेकंड प्रतीक्षा करें।";
+                }
+            }
+        }
+
+        function initLoginView() {
+            if (sessionStorage.getItem("gtc_code_ok") !== "1" && !currentUser) {
+                navigateTo("auth");
+                return;
+            }
+            const { examOpen } = getISTWindowFlags();
+            if (!examOpen) {
+                document.getElementById("loginLockedBox").style.display = "block";
+                document.getElementById("loginFormBox").style.display = "none";
+            } else {
+                document.getElementById("loginLockedBox").style.display = "none";
+                document.getElementById("loginFormBox").style.display = "block";
+            }
+        }
+
+        function sanitizeKey(str) {
+            return String(str || "").toUpperCase().trim().replace(/[^A-Z0-9_-]/g, "_").replace(/_+/g, "_").slice(0, 40) || "STUDENT";
+        }
+
+        function handleCandidateLoginSubmit(ev) {
+            ev.preventDefault();
+            if (!activeMeta || !activeMeta.testId) {
+                showToast("⚠️ अभी कोई एक्टिव पेपर अपलोड नहीं है!");
+                return;
+            }
+            const name = document.getElementById("candName").value.trim();
+            const roll = document.getElementById("candRoll").value.trim().toUpperCase();
+            const className = document.getElementById("candClass").value;
+            const lang = document.getElementById("candLang").value || "hi";
+
+            if (!name || !roll || !className) {
+                showToast("⚠️ कृपया सभी विवरण भरें!");
+                return;
+            }
+
+            const candKey = `${sanitizeKey(roll)}__${sanitizeKey(name)}`;
+            openDialog(
+                "📝",
+                "Verify Your Details",
+                `नाम: <b>${escapeHtml(name)}</b><br>रोल नंबर: <b>${escapeHtml(roll)}</b><br>कक्षा: <b>${escapeHtml(className)}</b><br>भाषा: <b>${lang === "hi" ? "हिन्दी" : "English"}</b><br><br>क्या आप परीक्षा शुरू करना चाहते हैं?`,
+                () => launchLiveExam({ name, roll, className, lang, key: candKey }),
+                true
+            );
+        }
+
+        // ===================================================================
+        // 7. STAGE 3: LIVE EXAMINATION ENGINE (ZERO CACHE, ZERO OLD ANSWERS)
+        // ===================================================================
+        function getExamStorageKey(testId, candKey) {
+            const ver = (activeMeta && activeMeta.updatedAt) ? activeMeta.updatedAt : "v1";
+            return `gtc_fb_exam_${testId}_${candKey}_${ver}`;
+        }
+
+        async function launchLiveExam(cand) {
+            unlockAudio();
+            showLoader("Fetching live question paper from Firebase Cloud... ⏳");
+
+            try {
+                const testId = activeMeta.testId;
+                const qSnap = await get(ref(db, `tests/${testId}/questions_public`));
+                const rawQs = qSnap.val();
+
+                if (!rawQs) {
+                    hideLoader();
+                    openDialog("❌", "Paper Not Found", "इस Test ID में कोई प्रश्न नहीं मिला। कृपया शिक्षक से संपर्क करें।", () => navigateTo("home"), false);
+                    return;
+                }
+
+                examQuestions = Array.isArray(rawQs) ? rawQs.filter(Boolean) : Object.values(rawQs).filter(Boolean);
+                if (examQuestions.length === 0) {
+                    hideLoader();
+                    openDialog("❌", "Empty Paper", "प्रश्न बैंक खाली है।", () => navigateTo("home"), false);
+                    return;
+                }
+
+                examCand = cand;
+                examLang = cand.lang || "hi";
+                examSubmitted = false;
+                handledWarnIds.clear();
+
+                // Cleanly restore ONLY if exact same TestID + Student + PaperVersion!
+                const storageKey = getExamStorageKey(testId, cand.key);
+                const durationSec = (Number(activeMeta.durationMinutes) || 60) * 60;
+
+                // Wipe any stale keys from older tests so old answers/time NEVER leak!
+                try {
+                    for (let i = localStorage.length - 1; i >= 0; i--) {
+                        const k = localStorage.key(i);
+                        if (k && k.startsWith("gtc_fb_exam_") && k !== storageKey) {
+                            localStorage.removeItem(k);
+                        }
+                    }
+                } catch (e) {}
+
+                let restored = null;
+                try {
+                    const rawSaved = localStorage.getItem(storageKey);
+                    if (rawSaved) restored = JSON.parse(rawSaved);
+                } catch (e) {}
+
+                if (
+                    restored &&
+                    Array.isArray(restored.answers) &&
+                    restored.answers.length === examQuestions.length &&
+                    restored.endTs > Date.now()
+                ) {
+                    examUserAnswers = restored.answers;
+                    examReviews = Array.isArray(restored.reviews) ? restored.reviews : new Array(examQuestions.length).fill(false);
+                    examQTimes = Array.isArray(restored.qTimes) ? restored.qTimes : new Array(examQuestions.length).fill(0);
+                    examCurIdx = Math.min(Math.max(0, Number(restored.curIdx) || 0), examQuestions.length - 1);
+                    examStartTs = Number(restored.startTs) || Date.now();
+                    examTimeLeftSec = Math.max(1, Math.floor((restored.endTs - Date.now()) / 1000));
+                    examTabSwitches = Number(restored.tabSwitches) || 0;
+                } else {
+                    examUserAnswers = new Array(examQuestions.length).fill(-1);
+                    examReviews = new Array(examQuestions.length).fill(false);
+                    examQTimes = new Array(examQuestions.length).fill(0);
+                    examCurIdx = 0;
+                    examStartTs = Date.now();
+                    examTimeLeftSec = durationSec;
+                    examTabSwitches = 0;
+                    persistExamDraft();
+                }
+
+                // UI Setup
+                document.getElementById("examCandBadge").textContent = `${cand.name} (${cand.roll} • ${cand.className})`;
+                document.getElementById("examLangSwitcher").value = examLang;
+                document.getElementById("examTotalCount").textContent = examQuestions.length;
+                document.getElementById("examTotalQNo").textContent = examQuestions.length;
+                const posM = Number(activeMeta.marksPerCorrect) || 2;
+                const negM = Number(activeMeta.negativeMarks ?? -0.25);
+                document.getElementById("examMarkingPill").innerHTML = `<span style="color:var(--success-deep);">+${posM}</span> / <span style="color:var(--danger-deep);">${negM}</span>`;
+
+                hideLoader();
+                navigateTo("exam");
+
+                examQStartTs = Date.now();
+                renderExamPalette();
+                renderCurrentExamQuestion();
+                startExamCountdown();
+                attachLiveExamPresenceAndWarnings();
+            } catch (err) {
+                hideLoader();
+                const isDenied = String(err && err.message || "").toLowerCase().includes("permission");
+                openDialog(
+                    "🔒",
+                    isDenied ? "Exam Locked" : "Connection Error",
+                    isDenied
+                        ? "परीक्षा विंडो सर्वर द्वारा बंद है (रविवार 8 AM – 12 PM IST)।"
+                        : "Firebase सर्वर से कनेक्ट नहीं हो सका। इंटरनेट जांचें और पुनः प्रयास करें।",
+                    () => navigateTo("home"),
+                    false
+                );
+            }
+        }
+
+        function persistExamDraft() {
+            if (!activeMeta || !activeMeta.testId || !examCand.key) return;
+            try {
+                const storageKey = getExamStorageKey(activeMeta.testId, examCand.key);
+                localStorage.setItem(storageKey, JSON.stringify({
+                    answers: examUserAnswers,
+                    reviews: examReviews,
+                    qTimes: examQTimes,
+                    curIdx: examCurIdx,
+                    startTs: examStartTs,
+                    endTs: Date.now() + examTimeLeftSec * 1000,
+                    tabSwitches: examTabSwitches
+                }));
+            } catch (e) {}
+        }
+
+        function recordCurrentQElapsed() {
+            if (examSubmitted) return;
+            const now = Date.now();
+            const sec = Math.max(0, Math.round((now - examQStartTs) / 1000));
+            if (examCurIdx >= 0 && examCurIdx < examQTimes.length) {
+                examQTimes[examCurIdx] = (Number(examQTimes[examCurIdx]) || 0) + sec;
+            }
+            examQStartTs = now;
+        }
+
+        function renderExamPalette() {
+            const box = document.getElementById("examPaletteBox");
+            box.innerHTML = examQuestions.map((_, i) => {
+                const cls = getPadClass(i);
+                return `<button type="button" id="pad-${i}" class="${cls}" onclick="examJumpQ(${i})">${i + 1}</button>`;
+            }).join("");
+            updateExamProgress();
+        }
+
+        function getPadClass(i) {
+            const ans = examUserAnswers[i] >= 0;
+            const rev = examReviews[i] === true;
+            let cls = "pad-btn";
+            if (ans && rev) cls += " answered review";
+            else if (ans) cls += " answered";
+            else if (rev) cls += " review";
+            if (i === examCurIdx) cls += " current";
+            return cls;
+        }
+
+        function updateExamProgress() {
+            const done = examUserAnswers.filter(v => v >= 0).length;
+            const total = examQuestions.length || 1;
+            document.getElementById("examAnsweredCount").textContent = done;
+            document.getElementById("examProgressFill").style.width = `${Math.round((done / total) * 100)}%`;
+        }
+
+        function renderCurrentExamQuestion() {
+            const q = examQuestions[examCurIdx];
+            if (!q) return;
+
+            document.getElementById("examCurQNo").textContent = examCurIdx + 1;
+            document.getElementById("examCurTopic").textContent = q.topic || "General";
+
+            const qText = examLang === "en" ? (q.question_en || q.question_hi || "") : (q.question_hi || q.question_en || "");
+            document.getElementById("examQuestionText").innerHTML = qText;
+
+            const optsHi = q.options_hi || [];
+            const optsEn = q.options_en || [];
+            const sel = examUserAnswers[examCurIdx];
+            const letters = ["a", "b", "c", "d"];
+
+            document.getElementById("examOptionsBox").innerHTML = [0, 1, 2, 3].map(i => {
+                const txtHi = cleanOptPrefix(optsHi[i] || "");
+                const txtEn = cleanOptPrefix(optsEn[i] || "");
+                const txt = examLang === "en" ? (txtEn || txtHi) : (txtHi || txtEn);
+                const isSel = sel === i;
+                return `
+                    <div class="opt-row ${isSel ? "selected" : ""}" onclick="examSelectOpt(${i})">
+                        <span class="opt-radio"></span>
+                        <span class="opt-text"><b>(${letters[i]})</b> ${txt}</span>
+                    </div>
+                `;
+            }).join("");
+
+            const revBtn = document.getElementById("btnExamReview");
+            revBtn.innerHTML = examReviews[examCurIdx] ? "✓ Marked" : "⭐ Review";
+            revBtn.style.background = examReviews[examCurIdx] ? "var(--review)" : "#fff";
+            revBtn.style.color = examReviews[examCurIdx] ? "#fff" : "var(--review-deep)";
+
+            document.getElementById("btnExamPrev").disabled = examCurIdx === 0;
+            document.getElementById("btnExamNext").disabled = examCurIdx === examQuestions.length - 1;
+
+            examQuestions.forEach((_, idx) => {
+                const btn = document.getElementById(`pad-${idx}`);
+                if (btn) btn.className = getPadClass(idx);
+            });
+            const curBtn = document.getElementById(`pad-${examCurIdx}`);
+            if (curBtn) curBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+
+        function examSelectOpt(optIdx) {
+            unlockAudio();
+            recordCurrentQElapsed();
+            examUserAnswers[examCurIdx] = optIdx;
+            playClickTone();
+            renderCurrentExamQuestion();
+            updateExamProgress();
+            persistExamDraft();
+            pushLiveRosterUpdate();
+        }
+
+        function examClearOpt() {
+            recordCurrentQElapsed();
+            examUserAnswers[examCurIdx] = -1;
+            playClickTone();
+            renderCurrentExamQuestion();
+            updateExamProgress();
+            persistExamDraft();
+        }
+
+        function examToggleReview() {
+            recordCurrentQElapsed();
+            examReviews[examCurIdx] = !examReviews[examCurIdx];
+            playClickTone();
+            renderCurrentExamQuestion();
+            persistExamDraft();
+        }
+
+        function examNextQ() {
+            if (examCurIdx < examQuestions.length - 1) {
+                recordCurrentQElapsed();
+                examCurIdx++;
+                renderCurrentExamQuestion();
+                persistExamDraft();
+                pushLiveRosterUpdate();
+            }
+        }
+
+        function examPrevQ() {
+            if (examCurIdx > 0) {
+                recordCurrentQElapsed();
+                examCurIdx--;
+                renderCurrentExamQuestion();
+                persistExamDraft();
+                pushLiveRosterUpdate();
+            }
+        }
+
+        function examJumpQ(i) {
+            if (i >= 0 && i < examQuestions.length) {
+                recordCurrentQElapsed();
+                examCurIdx = i;
+                renderCurrentExamQuestion();
+                persistExamDraft();
+                pushLiveRosterUpdate();
+            }
+        }
+
+        function switchExamLanguage(val) {
+            examLang = val;
+            renderCurrentExamQuestion();
+            showToast(val === "hi" ? "भाषा: हिन्दी" : "Language: English");
+        }
+
+        function startExamCountdown() {
+            clearInterval(examTimerHandle);
+            const el = document.getElementById("examTimerEl");
+            function tick() {
+                if (examSubmitted) { clearInterval(examTimerHandle); return; }
+                if (examTimeLeftSec <= 0) {
+                    clearInterval(examTimerHandle);
+                    el.textContent = "⏱ 00:00";
+                    executeFirebaseExamSubmit("Time Over");
+                    return;
+                }
+                const m = Math.floor(examTimeLeftSec / 60);
+                const s = examTimeLeftSec % 60;
+                el.textContent = `⏱ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+                el.classList.toggle("danger", examTimeLeftSec <= 300);
+                examTimeLeftSec--;
+                if (examTimeLeftSec % 10 === 0) persistExamDraft();
+            }
+            tick();
+            examTimerHandle = setInterval(tick, 1000);
+        }
+
+        // REAL-TIME PRESENCE + INSTANT 0.5s POLICE SIREN LISTENER
+        function attachLiveExamPresenceAndWarnings() {
+            detachExamRealtimeListeners();
+            const testId = activeMeta.testId;
+            const rosterRef = ref(db, `liveRoster/${testId}/${examCand.key}`);
+
+            pushLiveRosterUpdate();
+            try {
+                onDisconnect(rosterRef).update({ online: false, lastPing: serverTimestamp() });
+            } catch (e) {}
+
+            clearInterval(examHeartbeatHandle);
+            examHeartbeatHandle = setInterval(() => {
+                if (!examSubmitted) pushLiveRosterUpdate();
+            }, 15000);
+
+            // Real-time Warning Listeners (Personal Roll + ALL)
+            const cleanRoll = sanitizeKey(examCand.roll);
+            const personalRef = ref(db, `warnings/${testId}/${cleanRoll}`);
+            const allRef = ref(db, `warnings/${testId}/ALL`);
+            const sessionMountedAt = getRealServerNowMs() - 3000;
+
+            const handleSnap = (snap) => {
+                if (examSubmitted) return;
+                const w = snap.val();
+                if (!w || !w.id || !w.message) return;
+                if (handledWarnIds.has(w.id)) return;
+                if (w.sentAt && w.sentAt < sessionMountedAt) {
+                    handledWarnIds.add(w.id);
+                    return;
+                }
+                handledWarnIds.add(w.id);
+                triggerLiveWarningOverlay(w.message, w.audioStyle || "siren");
+            };
+
+            examWarnUnsubPersonal = onValue(personalRef, handleSnap);
+            examWarnUnsubAll = onValue(allRef, handleSnap);
+        }
+
+        function pushLiveRosterUpdate() {
+            if (examSubmitted || !activeMeta || !activeMeta.testId || !examCand.key) return;
+            const rosterRef = ref(db, `liveRoster/${activeMeta.testId}/${examCand.key}`);
+            set(rosterRef, {
+                name: examCand.name,
+                roll: examCand.roll,
+                className: examCand.className,
+                qno: examCurIdx + 1,
+                answeredCount: examUserAnswers.filter(v => v >= 0).length,
+                incident: examTabSwitches > 0 ? `Tab Switch #${examTabSwitches}` : "Normal",
+                tabSwitches: examTabSwitches,
+                online: true,
+                lastPing: serverTimestamp()
+            }).catch(() => {});
+        }
+
+        function detachExamRealtimeListeners() {
+            clearInterval(examTimerHandle);
+            clearInterval(examHeartbeatHandle);
+            if (typeof examWarnUnsubPersonal === "function") { examWarnUnsubPersonal(); examWarnUnsubPersonal = null; }
+            if (typeof examWarnUnsubAll === "function") { examWarnUnsubAll(); examWarnUnsubAll = null; }
+        }
+
+        // Anti-Cheat Visibility Change Listener
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && currentRoute === "exam" && !examSubmitted) {
+                examTabSwitches++;
+                persistExamDraft();
+                pushLiveRosterUpdate();
+                playPoliceSiren();
+                try { if (navigator.vibrate) navigator.vibrate([250, 100, 250]); } catch (e) {}
+
+                const left = 15 - examTabSwitches;
+                if (left <= 0) {
+                    executeFirebaseExamSubmit("Anti-Cheat Limit Exceeded");
+                } else {
+                    openDialog(
+                        "🚨",
+                        "Security Alert!",
+                        `स्क्रीन या ऐप बदलना वर्जित है!<br>चेतावनी <b>#${examTabSwitches}</b> (केवल <b>${left}</b> अवसर शेष हैं)`,
+                        null,
+                        false
+                    );
+                }
+            }
+        });
+
+        function askSubmitExam() {
+            recordCurrentQElapsed();
+            persistExamDraft();
+            const total = examQuestions.length;
+            const done = examUserAnswers.filter(v => v >= 0).length;
+            openDialog(
+                "📝",
+                "Submit Examination?",
+                `कुल प्रश्न: <b>${total}</b><br>हल किए गए: <b style="color:var(--success-deep);">${done}</b><br>छोड़े गए: <b style="color:var(--danger-deep);">${total - done}</b><br><br>क्या आप अपनी परीक्षा सबमिट करना चाहते हैं?`,
+                () => executeFirebaseExamSubmit("Normal Submission"),
+                true
+            );
+        }
+
+        async function executeFirebaseExamSubmit(reason) {
+            if (examSubmitted) return;
+            recordCurrentQElapsed();
+            examSubmitted = true;
+            detachExamRealtimeListeners();
+            dismissProctorWarning();
+
+            showLoader("Saving your exam securely to Firebase Cloud... ⏳");
+
+            const testId = activeMeta.testId;
+            const sumQSec = examQTimes.reduce((a, b) => a + (Number(b) || 0), 0);
+            const wallSec = Math.max(1, Math.round((Date.now() - examStartTs) / 1000));
+            const totalSec = Math.max(sumQSec, wallSec);
+
+            const payload = {
+                name: examCand.name,
+                roll: examCand.roll,
+                className: examCand.className,
+                lang: examLang,
+                userAnswers: examUserAnswers.map(v => (v === null || v === undefined) ? -1 : v),
+                questionTimes: examQTimes.map(v => Number(v) || 0),
+                timeTaken: formatSec(totalSec),
+                timeTakenSeconds: totalSec,
+                tabSwitches: examTabSwitches,
+                reason: reason || "Normal Submission",
+                submittedAt: serverTimestamp()
+            };
+
+            try {
+                await set(ref(db, `submissions/${testId}/${examCand.key}`), payload);
+                // Remove from active live roster cleanly
+                await remove(ref(db, `liveRoster/${testId}/${examCand.key}`)).catch(() => {});
+                // Wipe local draft so it can never reappear
+                try { localStorage.removeItem(getExamStorageKey(testId, examCand.key)); } catch (e) {}
+
+                hideLoader();
+                playTestTone();
+                openDialog(
+                    "🎉",
+                    "Exam Submitted!",
+                    `आपकी परीक्षा सफलतापूर्वक Firebase क्लाउड पर सेव हो गई है।<br><br>आपकी <b>आधिकारिक उत्तरपुस्तिका</b> और <b>मेरिट लिस्ट</b> रविवार दोपहर <b>12:00 बजे (IST)</b> के बाद उपलब्ध होगी।`,
+                    () => navigateTo("home"),
+                    false
+                );
+            } catch (err) {
+                hideLoader();
+                const isDenied = String(err && err.message || "").toLowerCase().includes("permission");
+                if (isDenied) {
+                    try { localStorage.removeItem(getExamStorageKey(testId, examCand.key)); } catch (e) {}
+                    openDialog(
+                        "ℹ️",
+                        "Already Submitted / Window Closed",
+                        "इस रोल नंबर व नाम का टेस्ट पहले ही सबमिट हो चुका है या परीक्षा समय समाप्त हो गया है।",
+                        () => navigateTo("home"),
+                        false
+                    );
+                } else {
+                    examSubmitted = false;
+                    openDialog(
+                        "⚠️",
+                        "Network Error",
+                        "इंटरनेट के कारण सबमिट नहीं हो सका। कृपया इंटरनेट चालू रखकर दोबारा Submit दबाएं।",
+                        null,
+                        false
+                    );
+                }
+            }
+        }
+
+        // ===================================================================
+        // 8. SHARED DYNAMIC SCORING ENGINE (Always Uses Official answer_key)
+        // ===================================================================
+        function letterToIdx(ansStr) {
+            const s = String(ansStr || "").toLowerCase().trim();
+            if (s.includes("(a)") || s === "a") return 0;
+            if (s.includes("(b)") || s === "b") return 1;
+            if (s.includes("(c)") || s === "c") return 2;
+            if (s.includes("(d)") || s === "d") return 3;
+            return -1;
+        }
+
+        function evaluateSubmission(sub, answerKeyList, metaObj) {
+            const totalQ = answerKeyList.length || (sub.userAnswers ? sub.userAnswers.length : 0);
+            const posM = Number(metaObj && metaObj.marksPerCorrect) || 2;
+            const negM = Number(metaObj && metaObj.negativeMarks !== undefined ? metaObj.negativeMarks : -0.25);
+            const userAns = Array.isArray(sub.userAnswers) ? sub.userAnswers : [];
+
+            let correct = 0, wrong = 0, skipped = 0;
+            for (let i = 0; i < totalQ; i++) {
+                const chosen = (userAns[i] !== undefined && userAns[i] !== null) ? Number(userAns[i]) : -1;
+                const keyItem = answerKeyList[i];
+                const rightIdx = keyItem ? letterToIdx(keyItem.answer) : -1;
+                if (chosen < 0) skipped++;
+                else if (chosen === rightIdx) correct++;
+                else wrong++;
+            }
+
+            const maxMarks = totalQ * posM;
+            const rawScore = (correct * posM) + (wrong * negM);
+            const score = Math.max(0, Math.round(rawScore * 100) / 100);
+            const pct = maxMarks > 0 ? Math.round((score / maxMarks) * 10000) / 100 : 0;
+            const status = pct >= 50 ? "PASS" : "FAIL";
+
+            return { ...sub, totalQ, maxMarks, correct, wrong, skipped, score, pct, status };
+        }
+
+        // ===================================================================
+        // 9. OFFICIAL RESPONSE SHEET ENGINE
+        // ===================================================================
+        async function initResponseView(prefillRoll = "") {
+            const { resultOpen } = getISTWindowFlags();
+            if (!resultOpen || !activeMeta || !activeMeta.testId) {
+                document.getElementById("respLockedBox").style.display = "block";
+                document.getElementById("respMainArea").style.display = "none";
+                return;
+            }
+            document.getElementById("respLockedBox").style.display = "none";
+            document.getElementById("respMainArea").style.display = "block";
+            document.getElementById("respSheetContent").style.display = "none";
+            document.getElementById("respMultiMatchBox").style.display = "none";
+
+            await loadResponseSheetBundle();
+            if (prefillRoll) {
+                document.getElementById("respSearchInput").value = prefillRoll;
+                searchCandidateResponse();
+            }
+        }
+
+        async function loadResponseSheetBundle() {
+            showLoader("Loading Official Answer Key & Submissions... ⏳");
+            try {
+                const testId = activeMeta.testId;
+                const [pubSnap, keySnap, subSnap] = await Promise.all([
+                    get(ref(db, `tests/${testId}/questions_public`)),
+                    get(ref(db, `tests/${testId}/answer_key`)),
+                    get(ref(db, `submissions/${testId}`))
+                ]);
+
+                rsPublicQs = toCleanArray(pubSnap.val());
+                rsAnswerKey = toCleanArray(keySnap.val());
+                rsSubmissionsMap = subSnap.val() || {};
+            } catch (err) {
+                showToast("🔒 उत्तरपुस्तिका अभी सर्वर द्वारा लॉक है।");
+            } finally {
+                hideLoader();
+            }
+        }
+
+        function searchCandidateResponse() {
+            const q = (document.getElementById("respSearchInput").value || "").trim().toUpperCase();
+            if (!q) { showToast("⚠️ कृपया रोल नंबर या नाम दर्ज करें!"); return; }
+
+            const allSubs = Object.values(rsSubmissionsMap || {});
+            const cleanQ = q.replace(/[^A-Z0-9]/g, "");
+            const numQ = q.replace(/[^0-9]/g, "");
+            const lettersOnly = /^[A-Z\s\.]+$/.test(q);
+
+            const matches = allSubs.filter(s => {
+                const r = String(s.roll || "").toUpperCase();
+                const n = String(s.name || "").toUpperCase();
+                if (r === q || (cleanQ && r.replace(/[^A-Z0-9]/g, "") === cleanQ)) return true;
+                if (!lettersOnly && numQ && r.replace(/[^0-9]/g, "") && parseInt(numQ, 10) === parseInt(r.replace(/[^0-9]/g, ""), 10)) return true;
+                if (n.includes(q)) return true;
+                return false;
+            });
+
+            const multiBox = document.getElementById("respMultiMatchBox");
+            const contentBox = document.getElementById("respSheetContent");
+
+            if (matches.length === 0) {
+                multiBox.style.display = "none";
+                contentBox.style.display = "none";
+                showToast(`❌ "${q}" का कोई सबमिशन रिकॉर्ड नहीं मिला।`);
+                return;
+            }
+
+            if (matches.length === 1) {
+                multiBox.style.display = "none";
+                displayCandidateResponseSheet(matches[0]);
+            } else {
+                contentBox.style.display = "none";
+                multiBox.style.display = "block";
+                window._rsMatches = matches;
+                document.getElementById("respMultiMatchList").innerHTML = matches.map((m, idx) => {
+                    const ev = evaluateSubmission(m, rsAnswerKey, activeMeta);
+                    return `
+                        <div class="roster-item" onclick="selectMultiCandidate(${idx})">
+                            <div>
+                                <div style="font-weight:800; font-size:14px;">${escapeHtml(ev.name)}</div>
+                                <div style="font-size:11.5px; color:var(--text-muted); font-weight:700;">Roll: ${escapeHtml(ev.roll)} • ${escapeHtml(ev.className)}</div>
+                            </div>
+                            <span style="font-weight:900; color:var(--primary-deep);">${ev.score}/${ev.maxMarks}</span>
+                        </div>
+                    `;
+                }).join("");
+            }
+        }
+
+        function selectMultiCandidate(idx) {
+            if (window._rsMatches && window._rsMatches[idx]) {
+                document.getElementById("respMultiMatchBox").style.display = "none";
+                displayCandidateResponseSheet(window._rsMatches[idx]);
+            }
+        }
+
+        function displayCandidateResponseSheet(sub) {
+            rsCurrentSub = evaluateSubmission(sub, rsAnswerKey, activeMeta);
+            rsFilterMode = "ALL";
+            updateRespFilterPills();
+
+            document.getElementById("rsCandName").textContent = rsCurrentSub.name;
+            document.getElementById("rsCandMeta").textContent = `Roll: ${rsCurrentSub.roll} • ${rsCurrentSub.className} • Time: ${rsCurrentSub.timeTaken || "--"} • Tab Alerts: ${rsCurrentSub.tabSwitches || 0}`;
+            const stBadge = document.getElementById("rsStatusBadge");
+            stBadge.textContent = rsCurrentSub.status;
+            stBadge.className = rsCurrentSub.status === "PASS" ? "badge-pass" : "badge-fail";
+
+            document.getElementById("rsScore").textContent = `${rsCurrentSub.score} / ${rsCurrentSub.maxMarks}`;
+            document.getElementById("rsCorrect").textContent = rsCurrentSub.correct;
+            document.getElementById("rsWrong").textContent = rsCurrentSub.wrong;
+            document.getElementById("rsPct").textContent = `${rsCurrentSub.pct}%`;
+
+            document.getElementById("respSheetContent").style.display = "block";
+            renderResponseCards();
+        }
+
+        function setRespFilter(mode) {
+            rsFilterMode = mode;
+            updateRespFilterPills();
+            renderResponseCards();
+        }
+
+        function updateRespFilterPills() {
+            document.getElementById("rsFilAll").classList.toggle("active", rsFilterMode === "ALL");
+            document.getElementById("rsFilRight").classList.toggle("active", rsFilterMode === "CORRECT");
+            document.getElementById("rsFilWrong").classList.toggle("active", rsFilterMode === "WRONG");
+            document.getElementById("rsFilSkip").classList.toggle("active", rsFilterMode === "SKIPPED");
+        }
+
+        function renderResponseCards() {
+            if (!rsCurrentSub) return;
+            const langMode = document.getElementById("rsLangMode").value || "bi";
+            const container = document.getElementById("respQuestionsContainer");
+            const letters = ["a", "b", "c", "d"];
+            const userAns = rsCurrentSub.userAnswers || [];
+            const qTimes = rsCurrentSub.questionTimes || [];
+
+            const html = rsPublicQs.map((q, idx) => {
+                const key = rsAnswerKey[idx] || {};
+                const rightIdx = letterToIdx(key.answer);
+                const chosen = (userAns[idx] !== undefined && userAns[idx] !== null) ? Number(userAns[idx]) : -1;
+
+                let state = "skipped";
+                let stateLabel = "⚪ Skipped (0)";
+                if (chosen >= 0 && chosen === rightIdx) {
+                    state = "correct";
+                    stateLabel = `✅ Correct (+${activeMeta.marksPerCorrect || 2})`;
+                } else if (chosen >= 0) {
+                    state = "wrong";
+                    stateLabel = `❌ Wrong (${activeMeta.negativeMarks ?? -0.25})`;
+                }
+
+                if (rsFilterMode === "CORRECT" && state !== "correct") return "";
+                if (rsFilterMode === "WRONG" && state !== "wrong") return "";
+                if (rsFilterMode === "SKIPPED" && state !== "skipped") return "";
+
+                const qHi = q.question_hi || "";
+                const qEn = q.question_en || "";
+                let qDisplay = qHi;
+                if (langMode === "en") qDisplay = qEn || qHi;
+                else if (langMode === "bi" && qEn) qDisplay = `${qHi}<div style="font-family:var(--font-main); font-size:13px; color:var(--text-muted); margin-top:4px;">${qEn}</div>`;
+
+                const optsHi = q.options_hi || [];
+                const optsEn = q.options_en || [];
+                const optsHtml = [0, 1, 2, 3].map(oi => {
+                    const oHi = cleanOptPrefix(optsHi[oi] || "");
+                    const oEn = cleanOptPrefix(optsEn[oi] || "");
+                    const oText = langMode === "en" ? (oEn || oHi) : (langMode === "bi" && oEn && oEn !== oHi ? `${oHi} / ${oEn}` : oHi);
+                    let cls = "rs-opt";
+                    let badge = "";
+                    if (oi === rightIdx) { cls += " is-right"; badge = "✓ Correct"; }
+                    if (oi === chosen && chosen !== rightIdx) { cls += " is-wrong"; badge = "✗ Your Choice"; }
+                    else if (oi === chosen && chosen === rightIdx) { badge = "✓ Your Choice"; }
+                    return `<div class="${cls}"><span><b>(${letters[oi]})</b> ${oText}</span><span style="font-size:11px;">${badge}</span></div>`;
+                }).join("");
+
+                const formula = langMode === "en" ? (key.formula_en || key.formula_hi || "") : (key.formula_hi || key.formula_en || "");
+                const sol = langMode === "en" ? (key.solution_en || key.solution_hi || "") : (key.solution_hi || key.solution_en || "");
+                const trick = langMode === "en" ? (key.trick_en || key.trick_hi || "") : (key.trick_hi || key.trick_en || "");
+                const svg = key.diagram_svg || "";
+
+                return `
+                    <div class="rs-q-card ${state}">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+                            <div style="display:flex; gap:6px; align-items:center;">
+                                <span style="background:var(--primary-soft); color:var(--primary-deep); border:1px solid var(--primary-border); padding:2px 9px; border-radius:6px; font-size:12px; font-weight:900;">Q.${idx + 1}</span>
+                                <span style="font-size:11.5px; color:var(--text-muted); font-weight:700;">${escapeHtml(q.topic || "")}</span>
+                            </div>
+                            <div style="display:flex; gap:8px; align-items:center; font-size:11.5px; font-weight:800;">
+                                <span style="color:var(--text-muted);">⏱ ${qTimes[idx] || 0}s</span>
+                                <span>${stateLabel}</span>
+                            </div>
+                        </div>
+
+                        <div style="font-family:var(--font-hindi), var(--font-main); font-size:15.5px; font-weight:700; line-height:1.6; margin-bottom:10px;">
+                            ${qDisplay}
+                        </div>
+
+                        <div>${optsHtml}</div>
+
+                        ${(formula || sol || trick || svg) ? `
+                            <div class="sol-box">
+                                ${formula ? `<div style="margin-bottom:6px;"><strong>📐 Formula:</strong> <span style="color:var(--primary-deep); font-weight:700;">${formula}</span></div>` : ""}
+                                ${sol ? `<div style="margin-bottom:6px;">${sol}</div>` : ""}
+                                ${trick ? `<div style="background:var(--gold-soft); border:1px solid var(--gold-border); padding:6px 10px; border-radius:8px; color:#92400e; font-weight:700;">⚡ Trick: ${trick}</div>` : ""}
+                                ${svg ? `<div style="margin-top:8px; max-width:360px;">${svg}</div>` : ""}
+                            </div>
+                        ` : ""}
+                    </div>
+                `;
+            }).join("");
+
+            container.innerHTML = html || `<div class="glass-card" style="text-align:center; color:var(--text-muted); font-weight:700;">इस फ़िल्टर में कोई प्रश्न नहीं है।</div>`;
+        }
+
+        // ===================================================================
+        // 10. OFFICIAL MERIT LIST ENGINE
+        // ===================================================================
+        async function initMeritView() {
+            const { resultOpen } = getISTWindowFlags();
+            if (!resultOpen || !activeMeta || !activeMeta.testId) {
+                document.getElementById("meritLockedBox").style.display = "block";
+                document.getElementById("meritMainArea").style.display = "none";
+                return;
+            }
+            document.getElementById("meritLockedBox").style.display = "none";
+            document.getElementById("meritMainArea").style.display = "block";
+            await loadMeritListData();
+        }
+
+        async function loadMeritListData() {
+            showLoader("Calculating Official Board Merit List... ⏳");
+            try {
+                const testId = activeMeta.testId;
+                const [keySnap, subSnap] = await Promise.all([
+                    get(ref(db, `tests/${testId}/answer_key`)),
+                    get(ref(db, `submissions/${testId}`))
+                ]);
+
+                const keyList = toCleanArray(keySnap.val());
+                const subsObj = subSnap.val() || {};
+                const list = Object.values(subsObj).map(s => evaluateSubmission(s, keyList, activeMeta));
+
+                list.sort((a, b) => {
+                    if (b.score !== a.score) return b.score - a.score;
+                    if (a.wrong !== b.wrong) return a.wrong - b.wrong;
+                    return (a.timeTakenSeconds || 99999) - (b.timeTakenSeconds || 99999);
+                });
+
+                list.forEach((st, idx) => {
+                    if (idx > 0 && st.score === list[idx - 1].score && st.wrong === list[idx - 1].wrong) {
+                        st.rank = list[idx - 1].rank;
+                    } else {
+                        st.rank = idx + 1;
+                    }
+                });
+
+                meritRecords = list;
+                document.getElementById("meritDispTestId").textContent = testId;
+                document.getElementById("meritDispDate").textContent = new Date(getRealServerNowMs()).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", year: "numeric" });
+
+                const clsSel = document.getElementById("meritClassFilter");
+                const classes = [...new Set(list.map(r => r.className).filter(Boolean))].sort();
+                clsSel.innerHTML = `<option value="ALL">All Classes (${list.length})</option>` + classes.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+                renderMeritTable();
+            } catch (err) {
+                showToast("🔒 मेरिट लिस्ट अभी लॉक है।");
+            } finally {
+                hideLoader();
+            }
+        }
+
+        function renderMeritTable() {
+            const q = (document.getElementById("meritSearchInput").value || "").trim().toLowerCase();
+            const cls = document.getElementById("meritClassFilter").value || "ALL";
+
+            const filtered = meritRecords.filter(s => {
+                const okCls = cls === "ALL" || s.className === cls;
+                const okQ = !q || String(s.name || "").toLowerCase().includes(q) || String(s.roll || "").toLowerCase().includes(q);
+                return okCls && okQ;
+            });
+
+            const total = filtered.length;
+            const pass = filtered.filter(s => s.status === "PASS").length;
+            const top = total ? Math.max(...filtered.map(s => s.score)) : 0;
+            const avg = total ? Math.round((filtered.reduce((a, b) => a + b.pct, 0) / total) * 10) / 10 : 0;
+
+            document.getElementById("mStatTotal").textContent = total;
+            document.getElementById("mStatPass").textContent = pass;
+            document.getElementById("mStatTop").textContent = top;
+            document.getElementById("mStatAvg").textContent = `${avg}%`;
+            document.getElementById("meritDispCount").textContent = total;
+
+            const tbody = document.getElementById("meritTableBody");
+            if (!total) {
+                tbody.innerHTML = `<tr><td colspan="8" style="padding:22px; color:var(--text-muted); font-weight:700;">अभी कोई सबमिशन रिकॉर्ड उपलब्ध नहीं है।</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(s => {
+                let rDisp = `#${s.rank}`;
+                if (s.rank === 1) rDisp = "🥇 #1";
+                else if (s.rank === 2) rDisp = "🥈 #2";
+                else if (s.rank === 3) rDisp = "🥉 #3";
+
+                return `
+                    <tr class="${s.rank <= 3 ? "top-row" : ""}">
+                        <td style="font-weight:900;">${rDisp}</td>
+                        <td style="text-align:left; padding-left:12px; font-weight:800; text-transform:uppercase;">${escapeHtml(s.name)}</td>
+                        <td>
+                            <span style="color:var(--primary-deep); font-family:var(--font-mono); font-weight:800; cursor:pointer; border-bottom:1px dashed var(--primary);" onclick="openResultGatedView('response', '${escapeAttr(s.roll)}')">
+                                ${escapeHtml(s.roll)}
+                            </span>
+                        </td>
+                        <td style="font-weight:700;">${escapeHtml(s.className)}</td>
+                        <td style="font-family:var(--font-display); font-size:13.5px; font-weight:900; color:var(--primary-deep);">${s.score}</td>
+                        <td style="font-weight:700;">${s.correct} / ${s.wrong}</td>
+                        <td style="font-weight:800;">${s.pct}%</td>
+                        <td><span class="${s.status === "PASS" ? "badge-pass" : "badge-fail"}">${s.status}</span></td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function exportMeritCSV() {
+            if (!meritRecords.length) { showToast("⚠️ कोई डेटा नहीं है!"); return; }
+            let csv = "Rank,Name,Roll,Class,Score,MaxMarks,Correct,Wrong,Skipped,Percentage,Status,TimeTaken\r\n";
+            meritRecords.forEach(s => {
+                csv += `${s.rank},"${(s.name||"").replace(/"/g,'""')}","${s.roll}","${s.className}",${s.score},${s.maxMarks},${s.correct},${s.wrong},${s.skipped},${s.pct}%,${s.status},"${s.timeTaken||""}"\r\n`;
+            });
+            downloadCSVFile(csv, `GTC_Merit_${activeMeta.testId}.csv`);
+        }
+
+        // ===================================================================
+        // 11. TEACHER COMMAND CENTER (FIREBASE AUTH + PAPER MANAGER + LIVE SIREN)
+        // ===================================================================
+        async function handleAdminFirebaseLogin(ev) {
+            ev.preventDefault();
+            const email = document.getElementById("adminEmailInput").value.trim();
+            const pass = document.getElementById("adminPassInput").value;
+            const errEl = document.getElementById("adminLoginErr");
+            const btn = document.getElementById("btnAdminSignIn");
+
+            errEl.style.display = "none";
+            btn.disabled = true;
+            btn.textContent = "Authenticating... ⏳";
+
+            try {
+                await signInWithEmailAndPassword(auth, email, pass);
+                document.getElementById("adminPassInput").value = "";
+                showToast("✅ Teacher Command Center Unlocked!");
+            } catch (err) {
+                errEl.textContent = "❌ अमान्य ईमेल या पासवर्ड! कृपया Firebase Authentication वाला सही पासवर्ड डालें।";
+                errEl.style.display = "block";
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Sign In to Command Center 🚀";
+            }
+        }
+
+        async function handleAdminSignOut() {
+            await signOut(auth);
+            showToast("🔒 Signed out safely.");
+            navigateTo("home");
+        }
+
+        function switchAdminTab(tab) {
+            const map = {
+                paper: ["admViewPaper", "admTabPaper", "flex"],
+                roster: ["admViewRoster", "admTabRoster", "flex"],
+                subs: ["admViewSubs", "admTabSubs", "block"],
+                heat: ["admViewHeat", "admTabHeat", "block"],
+                logs: ["admViewLogs", "admTabLogs", "block"]
+            };
+            Object.entries(map).forEach(([k, [viewId, btnId, disp]]) => {
+                document.getElementById(viewId).style.display = (k === tab) ? disp : "none";
+                document.getElementById(btnId).classList.toggle("active", k === tab);
+            });
+        }
+
+        function populateAdminConfigForm() {
+            const todayStr = new Date(getRealServerNowMs()).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }).replace(/-/g, "_");
+            document.getElementById("cfgTestId").value = (activeMeta && activeMeta.testId) || `TEST_${todayStr}`;
+            document.getElementById("cfgTitle").value = (activeMeta && activeMeta.title) || "Mathematics & Logical Reasoning CBT";
+            document.getElementById("cfgDuration").value = (activeMeta && activeMeta.durationMinutes) || 60;
+            document.getElementById("cfgPosMarks").value = (activeMeta && activeMeta.marksPerCorrect) || 2;
+            document.getElementById("cfgNegMarks").value = (activeMeta && activeMeta.negativeMarks !== undefined) ? activeMeta.negativeMarks : -0.25;
+
+            if (activeMeta && activeMeta.accessCodeHash) {
+                try { document.getElementById("cfgAccessCode").value = atob(activeMeta.accessCodeHash); } catch (e) {}
+            }
+
+            selectedScheduleMode = (activeMeta && activeMeta.scheduleMode) || "AUTO_SUNDAY";
+            selectedExamOpen = Boolean(activeMeta && activeMeta.examOpen);
+            selectedResultOpen = Boolean(activeMeta && activeMeta.resultOpen);
+            highlightScheduleModeBtns();
+        }
+
+        function createFreshSundayTestId() {
+            const d = new Date(getRealServerNowMs());
+            const datePart = d.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }).replace(/-/g, "_");
+            const rand = Math.floor(10 + Math.random() * 89);
+            document.getElementById("cfgTestId").value = `TEST_${datePart}_${rand}`;
+            showToast("🆕 नया Test ID बन गया! अब प्रश्न अपलोड करके Save दबाएं।");
+        }
+
+        function setSchedulePreset(preset) {
+            if (preset === "AUTO_SUNDAY") {
+                selectedScheduleMode = "AUTO_SUNDAY"; selectedExamOpen = false; selectedResultOpen = false;
+            } else if (preset === "EXAM_OPEN") {
+                selectedScheduleMode = "MANUAL"; selectedExamOpen = true; selectedResultOpen = false;
+            } else if (preset === "RESULT_OPEN") {
+                selectedScheduleMode = "MANUAL"; selectedExamOpen = false; selectedResultOpen = true;
+            } else {
+                selectedScheduleMode = "MANUAL"; selectedExamOpen = false; selectedResultOpen = false;
+            }
+            highlightScheduleModeBtns();
+        }
+
+        function highlightScheduleModeBtns() {
+            const isAuto = selectedScheduleMode === "AUTO_SUNDAY";
+            const isExam = !isAuto && selectedExamOpen && !selectedResultOpen;
+            const isRes = !isAuto && selectedResultOpen;
+            const isLock = !isAuto && !selectedExamOpen && !selectedResultOpen;
+
+            document.getElementById("modeBtnAuto").classList.toggle("active", isAuto);
+            document.getElementById("modeBtnExam").classList.toggle("active", isExam);
+            document.getElementById("modeBtnResult").classList.toggle("active", isRes);
+            document.getElementById("modeBtnLock").classList.toggle("active", isLock);
+        }
+
+        async function saveExamSettingsToFirebase() {
+            if (!currentUser) return;
+            const testId = sanitizeKey(document.getElementById("cfgTestId").value);
+            const title = document.getElementById("cfgTitle").value.trim() || "GTC Weekly CBT";
+            const code = (document.getElementById("cfgAccessCode").value || "GK77").trim().toUpperCase();
+            const durationMinutes = Number(document.getElementById("cfgDuration").value) || 60;
+            const marksPerCorrect = Number(document.getElementById("cfgPosMarks").value) || 2;
+            const negativeMarks = Number(document.getElementById("cfgNegMarks").value);
+
+            showLoader("Saving live configuration to Firebase... ⏳");
+            try {
+                // Check if questions exist for this testId
+                const pubSnap = await get(ref(db, `tests/${testId}/questions_public`));
+                const existingQs = toCleanArray(pubSnap.val());
+                const topics = [...new Set(existingQs.map(q => q.topic).filter(Boolean))];
+
+                const metaPayload = {
+                    testId,
+                    title,
+                    questionCount: existingQs.length,
+                    durationMinutes,
+                    marksPerCorrect,
+                    negativeMarks: isNaN(negativeMarks) ? -0.25 : negativeMarks,
+                    accessCodeHash: btoa(code),
+                    scheduleMode: selectedScheduleMode,
+                    examOpen: selectedExamOpen,
+                    resultOpen: selectedResultOpen,
+                    topics,
+                    updatedAt: Date.now()
+                };
+
+                await set(ref(db, "meta/activeTest"), metaPayload);
+                await set(ref(db, `tests/${testId}/info`), { testId, title, questionCount: existingQs.length, updatedAt: Date.now() });
+
+                addAdminLog(`Updated Active Test [${testId}] — Mode: ${selectedScheduleMode} (Exam:${selectedExamOpen}, Result:${selectedResultOpen})`);
+                showToast("✅ Live Settings Saved & Activated!");
+                loadAdminActiveTestData();
+            } catch (err) {
+                showToast("❌ Save Error: " + err.message);
+            } finally {
+                hideLoader();
+            }
+        }
+
+        function detachAdminListeners() {
+            if (typeof admRosterUnsub === "function") { admRosterUnsub(); admRosterUnsub = null; }
+            if (typeof admSubsUnsub === "function") { admSubsUnsub(); admSubsUnsub = null; }
+        }
+
+        async function loadAdminActiveTestData() {
+            if (!currentUser) return;
+            detachAdminListeners();
+
+            const testId = (activeMeta && activeMeta.testId) || sanitizeKey(document.getElementById("cfgTestId").value);
+            if (!testId) return;
+
+            // Load Questions (Public + Locked Answer Key)
+            try {
+                const [pubSnap, keySnap] = await Promise.all([
+                    get(ref(db, `tests/${testId}/questions_public`)),
+                    get(ref(db, `tests/${testId}/answer_key`))
+                ]);
+                const pubs = toCleanArray(pubSnap.val());
+                const keys = toCleanArray(keySnap.val());
+                admQBankCombined = pubs.map((q, idx) => ({ ...q, ...(keys[idx] || {}) }));
+                renderAdminQuestionList();
+                document.getElementById("admStatQs").textContent = admQBankCombined.length;
+                document.getElementById("admQBankCount").textContent = admQBankCombined.length;
+            } catch (e) {}
+
+            // Live Real-time Roster Listener
+            admRosterUnsub = onValue(ref(db, `liveRoster/${testId}`), (snap) => {
+                admRosterData = snap.val() || {};
+                renderAdminRoster();
+                renderAdminHeatmap();
+            });
+
+            // Live Real-time Submissions Listener
+            admSubsUnsub = onValue(ref(db, `submissions/${testId}`), (snap) => {
+                admSubsData = snap.val() || {};
+                renderAdminSubmissions();
+            });
+        }
+
+        // QUESTION BANK UPLOADER (Supports both questions.js & JSON!)
+        function handleQuestionFileImport(ev) {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                ev.target.value = "";
+                parseAndUploadQuestionsRaw(String(reader.result || ""));
+            };
+            reader.readAsText(file);
+        }
+
+        function openPasteImportModal() {
+            document.getElementById("pasteImportText").value = "";
+            document.getElementById("pasteImportModal").style.display = "flex";
+        }
+
+        function processPastedQuestionBank() {
+            const raw = document.getElementById("pasteImportText").value;
+            closeModal("pasteImportModal");
+            parseAndUploadQuestionsRaw(raw);
+        }
+
+        async function parseAndUploadQuestionsRaw(rawText) {
+            let cleaned = String(rawText || "").trim();
+            // Strip accidental markdown fences
+            cleaned = cleaned.replace(/^```[a-z]*\s*/i, "").replace(/\s*```$/i, "").trim();
+
+            let parsedArr = null;
+            try {
+                parsedArr = JSON.parse(cleaned);
+            } catch (e1) {
+                try {
+                    const fn = new Function("var window={}; var module={exports:[]}; " + cleaned + "; return (typeof questions !== 'undefined' ? questions : (window.questions || module.exports));");
+                    parsedArr = fn();
+                } catch (e2) {
+                    showToast("❌ फाइल पढ़ी नहीं जा सकी! कृपया सही questions.js या JSON दें।");
+                    return;
+                }
+            }
+
+            if (!Array.isArray(parsedArr) || parsedArr.length === 0) {
+                showToast("⚠️ प्रश्न सूची खाली या अमान्य है!");
+                return;
+            }
+
+            admQBankCombined = parsedArr.map((q, idx) => ({
+                id: idx + 1,
+                topic: q.topic || "General",
+                question_hi: q.question_hi || q.question || "",
+                question_en: q.question_en || "",
+                options_hi: Array.isArray(q.options_hi) ? q.options_hi : (Array.isArray(q.options) ? q.options : ["", "", "", ""]),
+                options_en: Array.isArray(q.options_en) ? q.options_en : ["", "", "", ""],
+                answer: q.answer || "(a)",
+                formula_hi: q.formula_hi || "",
+                formula_en: q.formula_en || "",
+                solution_hi: q.solution_hi || "",
+                solution_en: q.solution_en || "",
+                trick_hi: q.trick_hi || "",
+                trick_en: q.trick_en || "",
+                diagram_svg: q.diagram_svg || ""
+            }));
+
+            await pushCombinedQuestionsToFirebase();
+        }
+
+        async function pushCombinedQuestionsToFirebase() {
+            if (!currentUser) return;
+            const testId = sanitizeKey(document.getElementById("cfgTestId").value) || (activeMeta && activeMeta.testId);
+            if (!testId) { showToast("⚠️ पहले Test ID डालें!"); return; }
+
+            showLoader(`Uploading ${admQBankCombined.length} secure questions to Firebase... ⏳`);
+            try {
+                // Split cleanly into PUBLIC (no answers!) and PRIVATE LOCKED (answers + solutions!)
+                const publicArr = admQBankCombined.map((q, i) => ({
+                    id: i + 1,
+                    topic: q.topic || "General",
+                    question_hi: q.question_hi || "",
+                    question_en: q.question_en || "",
+                    options_hi: q.options_hi || ["", "", "", ""],
+                    options_en: q.options_en || ["", "", "", ""]
+                }));
+
+                const answerKeyArr = admQBankCombined.map((q, i) => ({
+                    id: i + 1,
+                    answer: q.answer || "(a)",
+                    formula_hi: q.formula_hi || "",
+                    formula_en: q.formula_en || "",
+                    solution_hi: q.solution_hi || "",
+                    solution_en: q.solution_en || "",
+                    trick_hi: q.trick_hi || "",
+                    trick_en: q.trick_en || "",
+                    diagram_svg: q.diagram_svg || ""
+                }));
+
+                const topics = [...new Set(publicArr.map(q => q.topic).filter(Boolean))];
+                const code = (document.getElementById("cfgAccessCode").value || "GK77").trim().toUpperCase();
+                const title = document.getElementById("cfgTitle").value.trim() || "Mathematics & Logical Reasoning CBT";
+
+                await set(ref(db, `tests/${testId}/questions_public`), publicArr);
+                await set(ref(db, `tests/${testId}/answer_key`), answerKeyArr);
+                await set(ref(db, `tests/${testId}/info`), { testId, title, questionCount: publicArr.length, updatedAt: Date.now() });
+
+                // Also update meta/activeTest cleanly
+                await set(ref(db, "meta/activeTest"), {
+                    testId,
+                    title,
+                    questionCount: publicArr.length,
+                    durationMinutes: Number(document.getElementById("cfgDuration").value) || 60,
+                    marksPerCorrect: Number(document.getElementById("cfgPosMarks").value) || 2,
+                    negativeMarks: Number(document.getElementById("cfgNegMarks").value ?? -0.25),
+                    accessCodeHash: btoa(code),
+                    scheduleMode: selectedScheduleMode,
+                    examOpen: selectedExamOpen,
+                    resultOpen: selectedResultOpen,
+                    topics,
+                    updatedAt: Date.now()
+                });
+
+                renderAdminQuestionList();
+                document.getElementById("admStatQs").textContent = publicArr.length;
+                document.getElementById("admQBankCount").textContent = publicArr.length;
+                addAdminLog(`Uploaded ${publicArr.length} questions to [${testId}] (Answer Key locked on server).`);
+                showToast(`✅ ${publicArr.length} प्रश्न Firebase में सुरक्षित अपलोड हो गए!`);
+            } catch (err) {
+                showToast("❌ Upload Error: " + err.message);
+            } finally {
+                hideLoader();
+            }
+        }
+
+        function renderAdminQuestionList() {
+            const box = document.getElementById("admQuestionList");
+            if (!admQBankCombined.length) {
+                box.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px; font-size:13px; font-weight:600;">इस Test ID में कोई प्रश्न नहीं है। "📁 Upload questions.js" से तुरंत अपलोड करें।</p>`;
+                return;
+            }
+            box.innerHTML = admQBankCombined.map((q, idx) => `
+                <div class="roster-item" style="cursor:default;">
+                    <div style="flex:1; min-width:220px;">
+                        <div style="font-size:12px; font-weight:900; color:var(--primary-deep);">
+                            Q${idx + 1} • ${escapeHtml(q.topic || "General")} • <span style="color:var(--success-deep);">Ans: ${escapeHtml(q.answer)}</span>
+                        </div>
+                        <div style="font-family:var(--font-hindi), var(--font-main); font-size:13px; font-weight:600; margin-top:3px;">
+                            ${escapeHtml(q.question_hi || q.question_en || "").slice(0, 120)}
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" class="chip-btn" onclick="openQuestionEditorModal(${idx})">✏️ Edit</button>
+                        <button type="button" class="chip-btn danger" onclick="deleteSingleQuestion(${idx})">🗑️</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function openQuestionEditorModal(idx) {
+            document.getElementById("qEdIndex").value = idx;
+            document.getElementById("qEdTitle").textContent = idx >= 0 ? `✏️ Edit Question #${idx + 1}` : "➕ Add New Question";
+            const q = idx >= 0 ? admQBankCombined[idx] : {};
+            document.getElementById("qEdTopic").value = q.topic || "गणित (Mathematics)";
+            document.getElementById("qEdAnswer").value = q.answer || "(a)";
+            document.getElementById("qEdQHi").value = q.question_hi || "";
+            document.getElementById("qEdQEn").value = q.question_en || "";
+            const oHi = q.options_hi || ["", "", "", ""];
+            const oEn = q.options_en || ["", "", "", ""];
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`qEdOptHi${i}`).value = cleanOptPrefix(oHi[i] || "");
+                document.getElementById(`qEdOptEn${i}`).value = cleanOptPrefix(oEn[i] || "");
+            }
+            document.getElementById("qEdFormula").value = q.formula_hi || "";
+            document.getElementById("qEdSolHi").value = q.solution_hi || "";
+            document.getElementById("qEdTrick").value = q.trick_hi || "";
+            document.getElementById("qEditorModal").style.display = "flex";
+        }
+
+        async function saveSingleEditedQuestion() {
+            const idx = parseInt(document.getElementById("qEdIndex").value, 10);
+            const qHi = document.getElementById("qEdQHi").value.trim();
+            if (!qHi) { showToast("⚠️ कृपया प्रश्न लिखें!"); return; }
+
+            const letters = ["a", "b", "c", "d"];
+            const obj = {
+                id: idx >= 0 ? idx + 1 : admQBankCombined.length + 1,
+                topic: document.getElementById("qEdTopic").value.trim() || "General",
+                question_hi: qHi,
+                question_en: document.getElementById("qEdQEn").value.trim(),
+                options_hi: [0, 1, 2, 3].map(i => `(${letters[i]}) ${document.getElementById(`qEdOptHi${i}`).value.trim()}`),
+                options_en: [0, 1, 2, 3].map(i => {
+                    const v = document.getElementById(`qEdOptEn${i}`).value.trim();
+                    return v ? `(${letters[i]}) ${v}` : "";
+                }),
+                answer: document.getElementById("qEdAnswer").value,
+                formula_hi: document.getElementById("qEdFormula").value.trim(),
+                formula_en: "",
+                solution_hi: document.getElementById("qEdSolHi").value.trim(),
+                solution_en: "",
+                trick_hi: document.getElementById("qEdTrick").value.trim(),
+                trick_en: "",
+                diagram_svg: (idx >= 0 && admQBankCombined[idx]) ? (admQBankCombined[idx].diagram_svg || "") : ""
+            };
+
+            if (idx >= 0) admQBankCombined[idx] = obj;
+            else admQBankCombined.push(obj);
+
+            closeModal("qEditorModal");
+            await pushCombinedQuestionsToFirebase();
+        }
+
+        function deleteSingleQuestion(idx) {
+            openDialog("🗑️", `Delete Q.${idx + 1}?`, "क्या आप इस प्रश्न को Firebase से हटाना चाहते हैं?", async () => {
+                admQBankCombined.splice(idx, 1);
+                await pushCombinedQuestionsToFirebase();
+            }, true);
+        }
+
+        function downloadQuestionBackup() {
+            if (!admQBankCombined.length) { showToast("⚠️ बैकअप के लिए कोई प्रश्न नहीं है!"); return; }
+            const blob = new Blob([JSON.stringify(admQBankCombined, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `GTC_Questions_${(activeMeta && activeMeta.testId) || "backup"}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("📥 Backup JSON Downloaded!");
+        }
+
+        // LIVE ROSTER, HEATMAP & INSTANT SIREN DISPATCH
+        function setAdminRosterFilter(mode) {
+            admRosterFilter = mode;
+            document.getElementById("rfAll").classList.toggle("active", mode === "ALL");
+            document.getElementById("rfAlert").classList.toggle("active", mode === "ALERT");
+            document.getElementById("rfOnline").classList.toggle("active", mode === "ONLINE");
+            renderAdminRoster();
+        }
+
+        function renderAdminRoster() {
+            const list = Object.values(admRosterData || {});
+            const nowMs = getRealServerNowMs();
+
+            const normalized = list.map(st => {
+                const age = st.lastPing ? (nowMs - Number(st.lastPing)) : 0;
+                const isOnline = st.online === true && age < 60000;
+                const isAlert = (Number(st.tabSwitches) || 0) > 0;
+                return { ...st, isOnline, isAlert };
+            });
+
+            const onlineCnt = normalized.filter(s => s.isOnline).length;
+            const alertCnt = normalized.filter(s => s.isOnline && s.isAlert).length;
+
+            if (admBeepEnabled && alertCnt > admPrevAlertCount) {
+                playAlertBeep();
+                showToast("🚨 नए छात्र में Tab Switch अलर्ट मिला!");
+            }
+            admPrevAlertCount = alertCnt;
+
+            document.getElementById("admStatOnline").textContent = onlineCnt;
+            document.getElementById("admStatAlerts").textContent = alertCnt;
+
+            const q = (document.getElementById("admRosterSearch").value || "").trim().toLowerCase();
+            const filtered = normalized.filter(s => {
+                const okQ = !q || String(s.name || "").toLowerCase().includes(q) || String(s.roll || "").toLowerCase().includes(q);
+                if (!okQ) return false;
+                if (admRosterFilter === "ALERT") return s.isAlert;
+                if (admRosterFilter === "ONLINE") return s.isOnline;
+                return true;
+            });
+
+            const box = document.getElementById("admRosterList");
+            if (!filtered.length) {
+                box.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px; font-size:13px; font-weight:600;">अभी कोई ऑनलाइन छात्र नहीं है।</p>`;
+                return;
+            }
+
+            box.innerHTML = filtered.map(s => {
+                const badge = !s.isOnline
+                    ? `<span class="chip-btn" style="padding:4px 9px; font-size:11px;">⚪ Offline (Q${s.qno || 1})</span>`
+                    : (s.isAlert
+                        ? `<span class="chip-btn danger" style="padding:4px 9px; font-size:11px;">🚨 Q${s.qno || 1} • ${escapeHtml(s.incident)}</span>`
+                        : `<span class="chip-btn success" style="padding:4px 9px; font-size:11px;">🟢 Live Q${s.qno || 1} (${s.answeredCount || 0} done)</span>`);
+
+                return `
+                    <div class="roster-item ${s.isAlert ? "flagged" : ""}" onclick="selectTargetForWarning('${escapeAttr(s.roll)}', '${escapeAttr(s.name)}')">
+                        <div>
+                            <div style="font-weight:800; font-size:14px;">${escapeHtml(s.name)} <span style="font-size:11px; color:var(--text-muted);">(${escapeHtml(s.className)})</span></div>
+                            <div style="font-size:11.5px; color:var(--text-muted); font-weight:700;">Roll: <strong style="color:var(--primary-deep);">${escapeHtml(s.roll)}</strong> • Tap to send warning</div>
+                        </div>
+                        ${badge}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function selectTargetForWarning(roll, name) {
+            document.getElementById("admWarnRoll").value = roll;
+            document.getElementById("admWarnMsg").focus();
+            showToast(`🎯 Selected: ${name} (${roll})`);
+        }
+
+        function setWarnPreset(msg) {
+            document.getElementById("admWarnMsg").value = msg;
+            playClickTone();
+        }
+
+        async function dispatchInstantWarning() {
+            if (!currentUser || !activeMeta || !activeMeta.testId) return;
+            const rollRaw = (document.getElementById("admWarnRoll").value || "").trim().toUpperCase();
+            const message = (document.getElementById("admWarnMsg").value || "").trim();
+            const audioStyle = document.getElementById("admWarnSound").value || "siren";
+
+            if (!rollRaw || !message) {
+                showToast("⚠️ कृपया रोल नंबर (या ALL) और संदेश भरें!");
+                return;
+            }
+
+            const targetKey = rollRaw === "ALL" ? "ALL" : sanitizeKey(rollRaw);
+            try {
+                await set(ref(db, `warnings/${activeMeta.testId}/${targetKey}`), {
+                    id: `${Date.now()}_${Math.floor(Math.random() * 999)}`,
+                    message,
+                    audioStyle,
+                    sentAt: serverTimestamp()
+                });
+                playTestTone();
+                addAdminLog(`Sent [${audioStyle.toUpperCase()}] to [${rollRaw}]: "${message}"`);
+                document.getElementById("admWarnMsg").value = "";
+                showToast(`⚡ INSTANT DISPATCHED! [${rollRaw}] के फोन पर सायरन बज रहा है 🚨`);
+            } catch (err) {
+                showToast("❌ Warning Error: " + err.message);
+            }
+        }
+
+        function clearLiveRosterNode() {
+            if (!activeMeta || !activeMeta.testId) return;
+            openDialog("🧹", "Clear Live Roster?", "सभी पुराने ऑनलाइन छात्र रिकॉर्ड साफ करें?", async () => {
+                await remove(ref(db, `liveRoster/${activeMeta.testId}`));
+                showToast("🧹 Live Roster Cleared!");
+            }, true);
+        }
+
+        function renderAdminSubmissions() {
+            const entries = Object.entries(admSubsData || {});
+            document.getElementById("admStatSubs").textContent = entries.length;
+            const box = document.getElementById("admSubsList");
+            if (!entries.length) {
+                box.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px; font-size:13px; font-weight:600;">अभी कोई सबमिशन नहीं है।</p>`;
+                return;
+            }
+
+            const evaluated = entries.map(([key, sub]) => ({ key, ...evaluateSubmission(sub, admQBankCombined, activeMeta) }));
+            evaluated.sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0));
+
+            box.innerHTML = evaluated.map(s => `
+                <div class="roster-item" style="cursor:default;">
+                    <div>
+                        <div style="font-weight:800; font-size:14px;">
+                            ${escapeHtml(s.name)}
+                            <span style="color:var(--primary-deep); font-family:var(--font-mono); font-size:12px; cursor:pointer; margin-left:4px;" onclick="openResultGatedView('response', '${escapeAttr(s.roll)}')">(${escapeHtml(s.roll)}) 📄</span>
+                        </div>
+                        <div style="font-size:11.5px; color:var(--text-muted); font-weight:600; margin-top:3px;">
+                            ${escapeHtml(s.className)} • ⏱ ${escapeHtml(s.timeTaken || "--")} • ✓ ${s.correct} / ✗ ${s.wrong} • Tab Alerts: ${s.tabSwitches || 0}
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <div style="text-align:right;">
+                            <div style="font-family:var(--font-display); font-weight:900; color:var(--primary-deep);">${s.score}/${s.maxMarks} (${s.pct}%)</div>
+                            <span class="${s.status === "PASS" ? "badge-pass" : "badge-fail"}">${s.status}</span>
+                        </div>
+                        <button type="button" class="chip-btn danger" title="Delete (Allow Re-attempt)" onclick="deleteStudentSubmission('${escapeAttr(s.key)}', '${escapeAttr(s.name)}')">🗑️</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function deleteStudentSubmission(key, name) {
+            openDialog("🗑️", `Delete ${name}?`, "इस छात्र का सबमिशन हटाने पर वह दोबारा टेस्ट दे सकेगा। क्या आप हटाना चाहते हैं?", async () => {
+                await remove(ref(db, `submissions/${activeMeta.testId}/${key}`));
+                addAdminLog(`Deleted submission of [${name}] (${key}).`);
+                showToast("🗑️ Submission deleted!");
+            }, true);
+        }
+
+        function exportAdminSubsCSV() {
+            const entries = Object.values(admSubsData || {});
+            if (!entries.length) { showToast("⚠️ कोई डेटा नहीं है!"); return; }
+            let csv = "Name,Roll,Class,Score,MaxMarks,Correct,Wrong,Percentage,Status,TimeTaken,TabSwitches\r\n";
+            entries.forEach(sub => {
+                const s = evaluateSubmission(sub, admQBankCombined, activeMeta);
+                csv += `"${(s.name||"").replace(/"/g,'""')}","${s.roll}","${s.className}",${s.score},${s.maxMarks},${s.correct},${s.wrong},${s.pct}%,${s.status},"${s.timeTaken||""}",${s.tabSwitches||0}\r\n`;
+            });
+            downloadCSVFile(csv, `GTC_Submissions_${activeMeta.testId}.csv`);
+        }
+
+        function renderAdminHeatmap() {
+            const count = admQBankCombined.length || (activeMeta && activeMeta.questionCount) || 30;
+            const buckets = new Array(count + 1).fill(0);
+            const nowMs = getRealServerNowMs();
+            Object.values(admRosterData || {}).forEach(s => {
+                if (s.online === true && (nowMs - (Number(s.lastPing) || 0)) < 60000) {
+                    const q = parseInt(s.qno, 10) || 1;
+                    if (q >= 1 && q <= count) buckets[q]++;
+                }
+            });
+            let html = "";
+            for (let i = 1; i <= count; i++) {
+                html += `<div class="heat-cell ${buckets[i] > 0 ? "hot" : ""}"><div style="font-family:var(--font-mono); font-size:11px; font-weight:800;">Q${i}</div><div style="font-size:13px; font-weight:900; color:var(--primary-deep);">${buckets[i]}</div></div>`;
+            }
+            document.getElementById("admHeatmapGrid").innerHTML = html;
+        }
+
+        function toggleAdminBeep() {
+            admBeepEnabled = !admBeepEnabled;
+            document.getElementById("btnToggleBeep").textContent = admBeepEnabled ? "🔔 Beep: ON" : "🔕 Beep: OFF";
+        }
+
+        function addAdminLog(msg) {
+            adminLogs.unshift({ time: new Date().toLocaleTimeString("en-IN", { hour12: true }), msg });
+            renderAdminLogs();
+        }
+
+        function renderAdminLogs() {
+            const box = document.getElementById("admLogsList");
+            if (!adminLogs.length) {
+                box.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px; font-size:13px;">No logs yet.</p>`;
+                return;
+            }
+            box.innerHTML = adminLogs.map(l => `
+                <div class="roster-item" style="cursor:default; padding:9px 12px;">
+                    <span style="font-size:12.5px; font-weight:700;">${escapeHtml(l.msg)}</span>
+                    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">${l.time}</span>
+                </div>
+            `).join("");
+        }
+
+        // ===================================================================
+        // 12. AUDIO SYNTHESIZERS, WARNING OVERLAY & UTILITIES
+        // ===================================================================
+        function unlockAudio() {
+            try {
+                if (!sharedAudioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (Ctx) sharedAudioCtx = new Ctx();
+                }
+                if (sharedAudioCtx && sharedAudioCtx.state === "suspended") sharedAudioCtx.resume();
+            } catch (e) {}
+        }
+
+        function playClickTone() {
+            try {
+                unlockAudio();
+                const osc = sharedAudioCtx.createOscillator();
+                const gain = sharedAudioCtx.createGain();
+                osc.frequency.setValueAtTime(720, sharedAudioCtx.currentTime);
+                gain.gain.setValueAtTime(0.04, sharedAudioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + 0.05);
+                osc.connect(gain); gain.connect(sharedAudioCtx.destination);
+                osc.start(); osc.stop(sharedAudioCtx.currentTime + 0.06);
+            } catch (e) {}
+        }
+
+        function playTestTone() {
+            try {
+                unlockAudio();
+                const osc = sharedAudioCtx.createOscillator();
+                const gain = sharedAudioCtx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(523.25, sharedAudioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(783.99, sharedAudioCtx.currentTime + 0.16);
+                gain.gain.setValueAtTime(0.2, sharedAudioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + 0.36);
+                osc.connect(gain); gain.connect(sharedAudioCtx.destination);
+                osc.start(); osc.stop(sharedAudioCtx.currentTime + 0.4);
+                showToast("🔔 Speaker & Alert Audio OK!");
+            } catch (e) {}
+        }
+
+        function playAlertBeep() {
+            try {
+                unlockAudio();
+                const now = sharedAudioCtx.currentTime;
+                for (let i = 0; i < 3; i++) {
+                    const osc = sharedAudioCtx.createOscillator();
+                    const gain = sharedAudioCtx.createGain();
+                    osc.type = "square";
+                    osc.frequency.setValueAtTime(880, now + i * 0.22);
+                    gain.gain.setValueAtTime(0.25, now + i * 0.22);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.22 + 0.16);
+                    osc.connect(gain); gain.connect(sharedAudioCtx.destination);
+                    osc.start(now + i * 0.22); osc.stop(now + i * 0.22 + 0.17);
+                }
+            } catch (e) {}
+        }
+
+        function playPoliceSiren() {
+            try {
+                unlockAudio();
+                const now = sharedAudioCtx.currentTime;
+                const osc = sharedAudioCtx.createOscillator();
+                const gain = sharedAudioCtx.createGain();
+                const filter = sharedAudioCtx.createBiquadFilter();
+                osc.type = "sawtooth";
+                filter.type = "lowpass";
+                filter.frequency.setValueAtTime(1800, now);
+
+                const wails = 4, wTime = 0.42;
+                osc.frequency.setValueAtTime(660, now);
+                for (let i = 0; i < wails; i++) {
+                    const st = now + i * wTime;
+                    osc.frequency.linearRampToValueAtTime(1420, st + wTime / 2);
+                    osc.frequency.linearRampToValueAtTime(660, st + wTime);
+                }
+                gain.gain.setValueAtTime(0.02, now);
+                gain.gain.linearRampToValueAtTime(0.5, now + 0.05);
+                gain.gain.setValueAtTime(0.5, now + wails * wTime - 0.08);
+                gain.gain.linearRampToValueAtTime(0.001, now + wails * wTime);
+
+                osc.connect(filter); filter.connect(gain); gain.connect(sharedAudioCtx.destination);
+                osc.start(now); osc.stop(now + wails * wTime);
+            } catch (e) {}
+        }
+
+        function speakHindi(text) {
+            try {
+                if (!("speechSynthesis" in window)) return;
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = "hi-IN"; u.rate = 0.96; u.volume = 1.0;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
+        }
+
+        function triggerLiveWarningOverlay(message, style) {
+            document.getElementById("proctorWarnMessage").textContent = message;
+            document.getElementById("proctorWarningOverlay").style.display = "flex";
+            try { if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 450]); } catch (e) {}
+            if (style === "siren") {
+                playPoliceSiren();
+                setTimeout(() => speakHindi(message), 900);
+            } else {
+                playAlertBeep();
+                setTimeout(() => speakHindi(message), 400);
+            }
+        }
+
+        function dismissProctorWarning() {
+            document.getElementById("proctorWarningOverlay").style.display = "none";
+            try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        }
+
+        function openDialog(icon, title, msgHtml, onOk, showCancel) {
+            document.getElementById("dlgIcon").textContent = icon || "⚠️";
+            document.getElementById("dlgTitle").textContent = title || "Notice";
+            document.getElementById("dlgMsg").innerHTML = msgHtml || "";
+            const cancelBtn = document.getElementById("dlgCancelBtn");
+            cancelBtn.style.display = showCancel ? "inline-flex" : "none";
+            cancelBtn.onclick = () => closeModal("dialogModal");
+            document.getElementById("dlgOkBtn").onclick = () => {
+                closeModal("dialogModal");
+                if (typeof onOk === "function") onOk();
+            };
+            document.getElementById("dialogModal").style.display = "flex";
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.style.display = "none";
+        }
+
+        function showLoader(msg) {
+            document.getElementById("loadingText").textContent = msg || "Loading... ⏳";
+            document.getElementById("loadingOverlay").style.display = "flex";
+        }
+        function hideLoader() { document.getElementById("loadingOverlay").style.display = "none"; }
+
+        function showToast(msg) {
+            const t = document.getElementById("appToast");
+            t.textContent = msg;
+            t.style.display = "block";
+            clearTimeout(window._tTimer);
+            window._tTimer = setTimeout(() => { t.style.display = "none"; }, 3200);
+        }
+
+        function togglePassEye(id) {
+            const el = document.getElementById(id);
+            if (el) el.type = el.type === "password" ? "text" : "password";
+        }
+
+        function toCleanArray(val) {
+            if (!val) return [];
+            return Array.isArray(val) ? val.filter(Boolean) : Object.values(val).filter(Boolean);
+        }
+
+        function cleanOptPrefix(s) { return String(s || "").replace(/^\([a-dA-D]\)\s*/, "").trim(); }
+        function formatSec(sec) {
+            const n = Math.max(0, Math.round(Number(sec) || 0));
+            if (n < 60) return `${n}s`;
+            const m = Math.floor(n / 60), s = n % 60;
+            return s > 0 ? `${m}m ${s}s` : `${m}m`;
+        }
+        function escapeHtml(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+        function escapeAttr(s) { return String(s || "").replace(/'/g, "\\'").replace(/"/g, "&quot;"); }
+        function downloadCSVFile(csv, filename) {
+            const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url; a.download = filename; a.click();
+            URL.revokeObjectURL(url);
+            showToast("📥 CSV Downloaded!");
+        }
+
+        // Secret 5-tap logo & Ctrl+Alt+A for Teacher Panel
+        let logoTapCnt = 0, logoTapTimer = null;
+        document.getElementById("secretAdminLogo").addEventListener("click", () => {
+            logoTapCnt++;
+            clearTimeout(logoTapTimer);
+            logoTapTimer = setTimeout(() => { logoTapCnt = 0; }, 2200);
+            if (logoTapCnt >= 5) { logoTapCnt = 0; navigateTo("admin"); }
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "a") { e.preventDefault(); navigateTo("admin"); }
+        });
+        document.addEventListener("pointerdown", unlockAudio, { passive: true });
+        document.addEventListener("touchstart", unlockAudio, { passive: true });
+
+        // Expose Global Handlers for HTML Inline Events
+        Object.assign(window, {
+            navigateTo, openResultGatedView, verifyStudentAccessCode, handleCandidateLoginSubmit,
+            examSelectOpt, examClearOpt, examToggleReview, examNextQ, examPrevQ, examJumpQ,
+            switchExamLanguage, askSubmitExam, dismissProctorWarning, searchCandidateResponse,
+            selectMultiCandidate, setRespFilter, renderResponseCards, loadResponseSheetBundle,
+            loadMeritListData, renderMeritTable, exportMeritCSV, handleAdminFirebaseLogin,
+            handleAdminSignOut, switchAdminTab, createFreshSundayTestId, setSchedulePreset,
+            saveExamSettingsToFirebase, handleQuestionFileImport, openPasteImportModal,
+            processPastedQuestionBank, openQuestionEditorModal, saveSingleEditedQuestion,
+            deleteSingleQuestion, downloadQuestionBackup, setAdminRosterFilter,
+            selectTargetForWarning, setWarnPreset, dispatchInstantWarning, clearLiveRosterNode,
+            deleteStudentSubmission, exportAdminSubsCSV, toggleAdminBeep, playPoliceSiren,
+            playTestTone, togglePassEye, closeModal, showToast, adminLogs, renderAdminLogs
+        });
+
+        // Boot App
+        startLiveISTClock();
+        const initialHash = (window.location.hash || "").replace("#", "");
+        if (["home", "auth", "response", "merit", "admin"].includes(initialHash)) {
+            navigateTo(initialHash);
+        } else {
+            navigateTo("home");
+        }
+    </script>
+</body>
+</html>
