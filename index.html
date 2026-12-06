@@ -978,6 +978,63 @@
             .controller-sign-img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             @page { size: A4 landscape; margin: 8mm; }
         }
+
+
+        /* ================================================================
+           GTC SCROLL + MOBILE LAYOUT STABILITY PATCH
+           Keep the document itself scrollable on desktop and touch devices.
+           ================================================================ */
+        html {
+            height: auto !important;
+            min-height: 100%;
+            overflow-x: clip !important;
+            overflow-y: auto !important;
+            scroll-behavior: smooth;
+            touch-action: pan-y pinch-zoom;
+        }
+        body {
+            display: block !important;
+            width: 100%;
+            min-height: 100vh;
+            min-height: 100svh;
+            height: auto !important;
+            max-height: none !important;
+            overflow-x: clip !important;
+            overflow-y: visible !important;
+            overscroll-behavior-y: auto !important;
+            touch-action: pan-y pinch-zoom;
+            padding-bottom: max(44px, env(safe-area-inset-bottom)) !important;
+        }
+        .portal-header,
+        .app-view {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .app-view {
+            min-height: 0;
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+            padding-bottom: 18px;
+        }
+        .app-view.active { display: flex; }
+        #view-admin, #adminDashboard,
+        #admViewPaper, #admViewRoster, #admViewSubs,
+        #admViewHistory, #admViewHeat, #admViewLogs {
+            height: auto;
+            max-height: none;
+            overflow: visible;
+        }
+        .glass-card { min-width: 0; }
+        .tab-bar { max-width: 100%; overscroll-behavior-x: contain; }
+        .intercom-grid, .presets-grid { min-width: 0; }
+        .preset-btn { min-width: 0; white-space: normal; line-height: 1.4; }
+        @media (max-width: 820px) {
+            body { padding: 8px 8px max(40px, env(safe-area-inset-bottom)) !important; }
+            .app-view { width: 100%; }
+            .glass-card { overflow: visible; }
+        }
+
     </style>
 </head>
 <body>
@@ -1719,6 +1776,27 @@
                                 <button type="button" class="preset-btn" onclick="setWarnPreset('अंतिम चेतावनी! संदिग्ध गतिविधि पकड़ी गई है!')">🚨 अंतिम चेतावनी!</button>
                                 <button type="button" class="preset-btn" onclick="setWarnPreset('परीक्षा समाप्त होने में केवल 5 मिनट शेष हैं!')">⏰ 5 मिनट शेष!</button>
                                 <button type="button" class="preset-btn" onclick="setWarnPreset('सभी उत्तर जांच लें और अपना टेस्ट सबमिट करें!')">📝 टेस्ट सबमिट करें!</button>
+                                <!-- GTC_EXTRA_20_WARNING_PRESETS -->
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('परीक्षा चल रही है। कृपया पूरा ध्यान प्रश्नों पर रखें और शांतिपूर्वक उत्तर दें।')">🧠 ध्यान लगाओ</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('कक्षा में पूर्ण शांति बनाए रखें। किसी भी विद्यार्थी से बातचीत करना मना है।')">🤫 पूर्ण शांति</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('मोबाइल का उपयोग केवल परीक्षा देने के लिए करें। अन्य ऐप या स्क्रीन खोलना मना है।')">📵 फोन नीचे रखें</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('अपनी स्क्रीन पर ही ध्यान रखें। बार-बार दूसरी ओर देखना बंद करें।')">👁️ कैमरा/स्क्रीन</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('परीक्षा के सभी नियम लागू हैं। नियमों का उल्लंघन करने पर टेस्ट रद्द किया जा सकता है।')">⚠️ नियम याद रखें</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('समय तेजी से समाप्त हो रहा है। शेष प्रश्नों को समय रहते पूरा करें।')">⏳ समय बचा है</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('जल्दबाजी न करें। प्रश्न ध्यान से पढ़ें और सही विकल्प चुनें।')">✍️ उत्तर सोचकर दें</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('अपने चुने हुए उत्तर एक बार फिर जांच लें। बिना सोचे उत्तर न बदलें।')">🔍 दोबारा जांचें</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('किसी भी प्रकार की नकल या बाहरी सहायता पूरी तरह प्रतिबंधित है।')">🚫 नकल निषेध</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('अपनी तैयारी और मेहनत के आधार पर ही परीक्षा दें। यही असली परिणाम है।')">📚 ईमानदारी से टेस्ट</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('नेटवर्क, पेन और किस्मत—तीनों को दोष देने से पहले प्रश्न पढ़ लीजिए!')">😄 बहाना नहीं चलेगा</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('आज Google से मदद नहीं मिलेगी। दिमाग का इस्तेमाल कीजिए और टेस्ट पूरा कीजिए!')">😂 गूगल छुट्टी पर है</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('प्रश्न आसान हो या कठिन, घबराना नहीं है। दिमाग चालू रखिए!')">😜 दिमाग चालू करो</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('पड़ोसी की स्क्रीन देखने से अंक नहीं बढ़ेंगे। अपना पेपर खुद हल करें!')">🤣 कॉपी मत करना</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('घड़ी किसी का इंतजार नहीं करती। जल्दी और समझदारी से आगे बढ़ें!')">🏃‍♂️ समय भाग रहा है</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('घबराने की जरूरत नहीं। गहरी सांस लें, प्रश्न पढ़ें और उत्तर दें।')">🧊 शांत रहिए</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('सभी विद्यार्थी अपनी सीट पर रहें और परीक्षा समाप्त होने तक स्क्रीन न छोड़ें।')">📢 अंतिम निर्देश</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('टेस्ट पूरा होने पर Submit बटन दबाना न भूलें। अंतिम पुष्टि जरूर करें।')">🔔 सबमिट रिमाइंडर</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('आपकी परीक्षा गतिविधि पर ध्यान दिया जा रहा है। कृपया नियमों का पालन करें।')">🛑 संदिग्ध गतिविधि</button>
+                                <button type="button" class="preset-btn" onclick="setWarnPreset('यह आपकी मेहनत दिखाने का मौका है। ईमानदारी से अपना सर्वश्रेष्ठ प्रदर्शन करें!')">🏆 अपना सर्वश्रेष्ठ</button>
                             </div>
                         </div>
                     </div>
@@ -2111,6 +2189,14 @@
         // ===================================================================
         // 5. ROUTER
         // ===================================================================
+
+        // Scroll helper: bring the active view back into the document flow after route changes.
+        function refreshDocumentScroll() {
+            document.documentElement.style.overflowY = "auto";
+            document.body.style.overflowY = "visible";
+            document.body.style.height = "auto";
+        }
+
         function navigateTo(route, paramRoll = "", overrideTestId = "") {
             if (currentRoute === "exam" && !examSubmitted && route !== "exam") {
                 showToast("⚠️ परीक्षा चल रही है! कृपया पहले टेस्ट सबमिट करें।");
@@ -2145,7 +2231,8 @@
             if (window.location.hash !== `#${route}`) {
                 history.replaceState(null, "", `#${route}`);
             }
-            window.scrollTo({ top: 0, behavior: "instant" });
+            refreshDocumentScroll();
+            requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
 
             if (route === "login") initLoginView();
             if (route === "response") initResponseView(paramRoll, overrideTestId);
@@ -4290,7 +4377,7 @@
             selectTargetForWarning, setTargetAllWarn, quickSirenStudent, setWarnPreset,
             dispatchInstantWarning, clearLiveRosterNode, deleteStudentSubmission,
             exportAdminSubsCSV, toggleAdminBeep, playPoliceSiren, playTestTone,
-            togglePassEye, closeModal, showToast, clearAdminLogs, renderAdminLogs,
+            togglePassEye, closeModal, showToast, clearAdminLogs, renderAdminLogs, refreshDocumentScroll,
             loadAllTestsHistory, activateArchivedTest, downloadSingleTestArchive,
             downloadAllHistoryFile, confirmDeleteArchivedTest
         });
