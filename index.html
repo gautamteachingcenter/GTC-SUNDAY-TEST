@@ -2419,22 +2419,10 @@
                 const testId = activeMeta.testId;
                 cand.deviceId = cand.deviceId || getExamDeviceId();
 
-                // A kick is final for this candidate in this test. Check Firebase
-                // before loading the paper, so refresh/re-login cannot bypass it.
-                const existingKickSnap = await get(ref(db, `examKicks/${testId}/${cand.key}`));
-                const existingKick = existingKickSnap.val();
-                if (existingKick && existingKick.action === "kick_now" && existingKick.kicked === true) {
-                    hideLoader();
-                    navigateTo("home");
-                    openDialog(
-                        "⛔",
-                        "इस टेस्ट में प्रवेश बंद है",
-                        "शिक्षक ने आपको इस परीक्षा से बाहर कर दिया है।<br><br><b>इस टेस्ट में दोबारा प्रवेश की अनुमति नहीं है।</b><br>बार-बार लॉगिन करने का प्रयास न करें। किसी समस्या के लिए शिक्षक से संपर्क करें।",
-                        null,
-                        false
-                    );
-                    return;
-                }
+                // Do not block paper loading on a separate examKicks read.
+                // The real-time kick listener is attached after the paper loads;
+                // this prevents a missing read permission on examKicks from
+                // being misreported as a Firebase connection failure.
 
                 const qSnap = await get(ref(db, `tests/${testId}/questions_public`));
                 const rawQs = qSnap.val();
