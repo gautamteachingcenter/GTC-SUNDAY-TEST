@@ -1828,6 +1828,23 @@
                 </div>
             </div>
 
+            <div class="glass-card" id="gtcVoiceComposer" style="margin-top:12px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                    <h3 style="font-family:var(--font-display); font-size:15px; font-weight:900; text-transform:uppercase;">🎙️ GTC Voice Mail • Teacher to Student</h3>
+                    <span class="chip-btn success">Firebase Cloud Voice</span>
+                </div>
+                <p style="font-size:12px; color:var(--text-muted); line-height:1.5; margin-bottom:10px;">ऊपर Target Roll Number में विद्यार्थी का रोल नंबर लिखें या ALL चुनें। फिर Record करके Voice Message भेजें।</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <button type="button" class="btn-primary" id="btnVoiceRecord" onclick="startVoiceRecording()">🎙️ Record Voice</button>
+                    <button type="button" class="chip-btn danger" id="btnVoiceStop" onclick="stopVoiceRecording()" disabled>⏹ Stop</button>
+                    <button type="button" class="chip-btn" id="btnVoiceClear" onclick="clearVoiceRecording()" disabled>🗑️ Clear</button>
+                    <span id="gtcVoiceRecordStatus" role="status" aria-live="polite" style="font-size:12px; font-weight:800; color:var(--text-muted);">रिकॉर्डिंग तैयार नहीं है</span>
+                </div>
+                <audio id="gtcVoicePreview" controls playsinline style="display:none; width:100%; margin-top:12px;"></audio>
+                <button type="button" class="btn-primary btn-success" id="btnVoiceSend" onclick="sendVoiceMessage()" disabled style="width:100%; margin-top:12px;">📨 Send Voice Message</button>
+                <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">नोट: माइक्रोफोन के लिए HTTPS और Browser Permission जरूरी है। Student अपने फोन पर Play दबाकर संदेश सुन सकेगा।</p>
+            </div>
+
             <!-- ADMIN TAB 3: SUBMISSIONS -->
             <div id="admViewSubs" class="glass-card" style="display:none;">
                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
@@ -1896,6 +1913,15 @@
                 ठीक है, समझ गया / I Understand ✓
             </button>
         </div>
+    </div>
+
+    <div id="studentVoiceInbox" aria-live="polite" aria-label="Teacher voice messages" style="display:none; position:fixed; left:12px; right:12px; bottom:calc(16px + env(safe-area-inset-bottom)); z-index:100020; max-width:520px; margin:0 auto; background:var(--surface); color:var(--text-main); border:2px solid var(--primary); border-radius:16px; padding:14px; box-shadow:0 14px 40px rgba(0,0,0,.28);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+            <strong style="font-size:14px;">🎙️ Teacher Voice Message</strong>
+            <button type="button" class="chip-btn" onclick="dismissStudentVoiceMessage()" aria-label="Close voice message">✕ Close</button>
+        </div>
+        <p id="studentVoiceMessageText" style="font-size:12px; color:var(--text-muted); margin-bottom:8px;">शिक्षक ने आपके लिए Voice Message भेजा है।</p>
+        <audio id="studentVoiceAudio" controls playsinline preload="none" style="width:100%;"></audio>
     </div>
 
     <!-- Custom Confirmation / Notice Dialog (Zero alert/confirm) -->
@@ -1996,6 +2022,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getDatabase, ref, get, set, update, remove, onValue, onDisconnect, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
         // 1. FIREBASE CONFIGURATION
         const firebaseConfig = {
@@ -2013,6 +2040,7 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getDatabase(app);
+        const storage = getStorage(app);
 
         // 2. GLOBAL APP STATE
         let serverTimeOffsetMs = 0;
@@ -2047,7 +2075,18 @@
         let examWarnUnsubPersonal = null;
         let examWarnUnsubNumeric = null;
         let examWarnUnsubAll = null;
+        let examVoiceUnsubPersonal = null;
+        let examVoiceUnsubNumeric = null;
+        let examVoiceUnsubAll = null;
         let handledWarnIds = new Set();
+        let handledVoiceMessageIds = new Set();
+
+        // Teacher voice recorder state
+        let gtcMediaRecorder = null;
+        let gtcVoiceStream = null;
+        let gtcVoiceChunks = [];
+        let gtcRecordedVoiceBlob = null;
+        let gtcVoiceStartedAt = 0;
 
         // Response Sheet & Merit State
         let viewingTestId = ""; // Allows viewing active test OR historical test!
@@ -2795,6 +2834,45 @@
                 examWarnUnsubNumeric = attachWarnPath(numericKey);
             }
             examWarnUnsubAll = attachWarnPath("ALL");
+
+            // Realtime teacher voice-mail receiver: personal roll, numeric roll alias and ALL.
+            function attachVoicePath(pathKey) {
+                const voiceRef = ref(db, `voiceMessages/${testId}/${pathKey}`);
+                return onValue(voiceRef, (snap) => {
+                    if (examSubmitted) return;
+                    const messages = snap.val() || {};
+                    Object.entries(messages).forEach(([messageId, msg]) => {
+                        if (!msg || !msg.audioUrl || handledVoiceMessageIds.has(messageId)) return;
+                        const sentAt = Number(msg.sentAt) || Number(msg.clientTs) || 0;
+                        if (sentAt && sentAt < examJoinedMs - 3000) return; // Ignore old messages on login.
+                        handledVoiceMessageIds.add(messageId);
+                        showStudentVoiceMessage(msg);
+                    });
+                }, (error) => console.error("GTC voice listener error:", error));
+            }
+            examVoiceUnsubPersonal = attachVoicePath(cleanRoll);
+            if (numericKey && numericKey !== cleanRoll) examVoiceUnsubNumeric = attachVoicePath(numericKey);
+            examVoiceUnsubAll = attachVoicePath("ALL");
+        }
+
+        function showStudentVoiceMessage(message) {
+            const panel = document.getElementById("studentVoiceInbox");
+            const audio = document.getElementById("studentVoiceAudio");
+            const text = document.getElementById("studentVoiceMessageText");
+            if (!panel || !audio || !message || !message.audioUrl) return;
+            audio.pause();
+            audio.src = message.audioUrl;
+            audio.load();
+            text.textContent = message.note || "शिक्षक ने आपके लिए Voice Message भेजा है। Play दबाकर सुनें।";
+            panel.style.display = "block";
+            // Do not force autoplay: mobile browsers require a student tap for audio playback.
+        }
+
+        function dismissStudentVoiceMessage() {
+            const panel = document.getElementById("studentVoiceInbox");
+            const audio = document.getElementById("studentVoiceAudio");
+            if (audio) { audio.pause(); audio.removeAttribute("src"); audio.load(); }
+            if (panel) panel.style.display = "none";
         }
 
         function pushLiveRosterUpdate() {
@@ -2822,6 +2900,10 @@
             if (typeof examWarnUnsubPersonal === "function") { examWarnUnsubPersonal(); examWarnUnsubPersonal = null; }
             if (typeof examWarnUnsubNumeric === "function") { examWarnUnsubNumeric(); examWarnUnsubNumeric = null; }
             if (typeof examWarnUnsubAll === "function") { examWarnUnsubAll(); examWarnUnsubAll = null; }
+            if (typeof examVoiceUnsubPersonal === "function") { examVoiceUnsubPersonal(); examVoiceUnsubPersonal = null; }
+            if (typeof examVoiceUnsubNumeric === "function") { examVoiceUnsubNumeric(); examVoiceUnsubNumeric = null; }
+            if (typeof examVoiceUnsubAll === "function") { examVoiceUnsubAll(); examVoiceUnsubAll = null; }
+            dismissStudentVoiceMessage();
             if (typeof examKickUnsub === "function") { examKickUnsub(); examKickUnsub = null; }
         }
 
@@ -4185,6 +4267,156 @@
             }
         }
 
+        function getSupportedVoiceMimeType() {
+            if (typeof MediaRecorder === "undefined") return "";
+            const candidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"];
+            return candidates.find(type => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(type)) || "";
+        }
+
+        async function startVoiceRecording() {
+            if (!currentUser) { showToast("⚠️ Voice Message भेजने के लिए Teacher Login करें।"); return; }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+                showToast("❌ इस Browser में Audio Recording उपलब्ध नहीं है। Chrome/Edge HTTPS पर खोलें।"); return;
+            }
+            try {
+                clearVoiceRecording(false);
+                gtcVoiceStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+                const mimeType = getSupportedVoiceMimeType();
+                gtcMediaRecorder = mimeType ? new MediaRecorder(gtcVoiceStream, { mimeType }) : new MediaRecorder(gtcVoiceStream);
+                gtcVoiceChunks = [];
+                gtcMediaRecorder.ondataavailable = (event) => { if (event.data && event.data.size) gtcVoiceChunks.push(event.data); };
+                gtcMediaRecorder.onerror = (event) => {
+                    console.error("GTC MediaRecorder error:", event.error || event);
+                    showToast("❌ Recording में समस्या आई। दोबारा प्रयास करें।");
+                    clearVoiceRecording();
+                };
+                gtcMediaRecorder.onstop = () => {
+                    const type = (gtcMediaRecorder && gtcMediaRecorder.mimeType) || mimeType || "audio/webm";
+                    gtcRecordedVoiceBlob = new Blob(gtcVoiceChunks, { type });
+                    const preview = document.getElementById("gtcVoicePreview");
+                    if (preview) {
+                        if (preview.dataset.objectUrl) URL.revokeObjectURL(preview.dataset.objectUrl);
+                        const url = URL.createObjectURL(gtcRecordedVoiceBlob);
+                        preview.dataset.objectUrl = url;
+                        preview.src = url;
+                        preview.style.display = "block";
+                    }
+                    const status = document.getElementById("gtcVoiceRecordStatus");
+                    if (status) status.textContent = `रिकॉर्डिंग तैयार • ${(gtcRecordedVoiceBlob.size / 1024).toFixed(0)} KB`;
+                    document.getElementById("btnVoiceRecord").disabled = false;
+                    document.getElementById("btnVoiceStop").disabled = true;
+                    document.getElementById("btnVoiceClear").disabled = false;
+                    document.getElementById("btnVoiceSend").disabled = !gtcRecordedVoiceBlob.size;
+                    if (gtcVoiceStream) gtcVoiceStream.getTracks().forEach(track => track.stop());
+                    gtcVoiceStream = null;
+                };
+                gtcVoiceStartedAt = Date.now();
+                gtcMediaRecorder.start(250);
+                document.getElementById("btnVoiceRecord").disabled = true;
+                document.getElementById("btnVoiceStop").disabled = false;
+                document.getElementById("btnVoiceClear").disabled = true;
+                document.getElementById("btnVoiceSend").disabled = true;
+                document.getElementById("gtcVoiceRecordStatus").textContent = "🔴 Recording चल रही है... बोलिए";
+                showToast("🎙️ Recording शुरू हो गई है।");
+            } catch (err) {
+                console.error("GTC voice recording start failed:", err);
+                if (gtcVoiceStream) gtcVoiceStream.getTracks().forEach(track => track.stop());
+                gtcVoiceStream = null;
+                showToast("❌ Microphone Permission नहीं मिली: " + (err && err.message ? err.message : "Recording failed"));
+            }
+        }
+
+        function stopVoiceRecording() {
+            if (gtcMediaRecorder && gtcMediaRecorder.state === "recording") {
+                gtcMediaRecorder.stop();
+                showToast("⏹ Recording रोक दी गई। अब Preview सुनें या Send करें।");
+            }
+        }
+
+        function clearVoiceRecording(resetStatus = true) {
+            if (gtcMediaRecorder && gtcMediaRecorder.state === "recording") {
+                try { gtcMediaRecorder.stop(); } catch (e) {}
+            }
+            if (gtcVoiceStream) gtcVoiceStream.getTracks().forEach(track => track.stop());
+            gtcVoiceStream = null;
+            gtcMediaRecorder = null;
+            gtcVoiceChunks = [];
+            gtcRecordedVoiceBlob = null;
+            const preview = document.getElementById("gtcVoicePreview");
+            if (preview) {
+                preview.pause();
+                if (preview.dataset.objectUrl) URL.revokeObjectURL(preview.dataset.objectUrl);
+                delete preview.dataset.objectUrl;
+                preview.removeAttribute("src");
+                preview.load();
+                preview.style.display = "none";
+            }
+            const recordBtn = document.getElementById("btnVoiceRecord");
+            const stopBtn = document.getElementById("btnVoiceStop");
+            const clearBtn = document.getElementById("btnVoiceClear");
+            const sendBtn = document.getElementById("btnVoiceSend");
+            if (recordBtn) recordBtn.disabled = false;
+            if (stopBtn) stopBtn.disabled = true;
+            if (clearBtn) clearBtn.disabled = true;
+            if (sendBtn) sendBtn.disabled = true;
+            const status = document.getElementById("gtcVoiceRecordStatus");
+            if (status && resetStatus) status.textContent = "रिकॉर्डिंग तैयार नहीं है";
+        }
+
+        async function sendVoiceMessage() {
+            if (!currentUser) { showToast("⚠️ Teacher Login आवश्यक है।"); return; }
+            const testId = (activeMeta && activeMeta.testId) || sanitizeKey(document.getElementById("cfgTestId").value);
+            const rollRaw = (document.getElementById("admWarnRoll").value || "").trim().toUpperCase();
+            if (!testId) { showToast("⚠️ Active Test ID नहीं मिला।"); return; }
+            if (!rollRaw) { showToast("⚠️ पहले Target Roll Number लिखें या Target ALL चुनें।"); return; }
+            if (!gtcRecordedVoiceBlob || !gtcRecordedVoiceBlob.size) { showToast("⚠️ पहले Voice Record करें और Stop दबाएँ।"); return; }
+            if (gtcRecordedVoiceBlob.size > 15 * 1024 * 1024) { showToast("❌ Audio 15 MB से बड़ा है। छोटा Voice Message रिकॉर्ड करें।"); return; }
+
+            const targetKey = rollRaw === "ALL" ? "ALL" : sanitizeKey(rollRaw);
+            const messageId = `VM_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+            const extension = gtcRecordedVoiceBlob.type.includes("mp4") ? "m4a" : "webm";
+            const objectPath = `gtcVoiceMessages/${testId}/${messageId}.${extension}`;
+            const sendBtn = document.getElementById("btnVoiceSend");
+            if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "Uploading Voice... ⏳"; }
+            try {
+                const fileRef = storageRef(storage, objectPath);
+                await uploadBytes(fileRef, gtcRecordedVoiceBlob, {
+                    contentType: gtcRecordedVoiceBlob.type || "audio/webm",
+                    customMetadata: { testId, target: targetKey, sender: currentUser.email || "teacher" }
+                });
+                const audioUrl = await getDownloadURL(fileRef);
+                const payload = {
+                    id: messageId,
+                    audioUrl,
+                    storagePath: objectPath,
+                    mimeType: gtcRecordedVoiceBlob.type || "audio/webm",
+                    note: "शिक्षक ने आपके लिए Voice Message भेजा है। Play दबाकर सुनें।",
+                    target: targetKey,
+                    sender: currentUser.email || "teacher",
+                    clientTs: Date.now(),
+                    sentAt: serverTimestamp()
+                };
+                await set(ref(db, `voiceMessages/${testId}/${targetKey}/${messageId}`), payload);
+                if (targetKey !== "ALL") {
+                    const numOnly = rollRaw.replace(/[^0-9]/g, "");
+                    if (numOnly) {
+                        const numericKey = String(parseInt(numOnly, 10));
+                        if (numericKey && numericKey !== targetKey) {
+                            await set(ref(db, `voiceMessages/${testId}/${numericKey}/${messageId}`), payload);
+                        }
+                    }
+                }
+                addAdminLog(`VOICE MESSAGE SENT to [${rollRaw}] (${(gtcRecordedVoiceBlob.size / 1024).toFixed(0)} KB).`);
+                showToast(`🎙️ Voice Message ${rollRaw} को भेज दिया गया।`);
+                clearVoiceRecording();
+            } catch (err) {
+                console.error("GTC voice message send failed:", err);
+                showToast("❌ Voice भेजने में समस्या: " + (err && err.message ? err.message : "Firebase error"));
+            } finally {
+                if (sendBtn) { sendBtn.disabled = !gtcRecordedVoiceBlob; sendBtn.textContent = "📨 Send Voice Message"; }
+            }
+        }
+
         function clearLiveRosterNode() {
             const testId = (activeMeta && activeMeta.testId);
             if (!testId) { showToast("⚠️ कोई Active Test नहीं है!"); return; }
@@ -4504,7 +4736,8 @@
             processPastedQuestionBank, openQuestionEditorModal, saveSingleEditedQuestion,
             deleteSingleQuestion, downloadQuestionBackup, setAdminRosterFilter,
             selectTargetForWarning, setTargetAllWarn, quickSirenStudent, kickLiveStudent, setWarnPreset,
-            dispatchInstantWarning, clearLiveRosterNode, deleteStudentSubmission,
+            dispatchInstantWarning, startVoiceRecording, stopVoiceRecording, sendVoiceMessage, clearVoiceRecording, dismissStudentVoiceMessage,
+            clearLiveRosterNode, deleteStudentSubmission,
             exportAdminSubsCSV, toggleAdminBeep, playPoliceSiren, playTestTone,
             togglePassEye, closeModal, showToast, clearAdminLogs, renderAdminLogs, refreshDocumentScroll,
             loadAllTestsHistory, activateArchivedTest, downloadSingleTestArchive,
