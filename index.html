@@ -2067,6 +2067,8 @@
         let examSubmitted = false;
         let examLang = "hi";
         let examCand = { name: "", roll: "", className: "", key: "" };
+        // Track warning IDs already handled during the current exam session.
+        const handledWarnIds = new Set();
         let examWarnUnsubPersonal = null;
         let examWarnUnsubNumeric = null;
         let examWarnUnsubAll = null;
