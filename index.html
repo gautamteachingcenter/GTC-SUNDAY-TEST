@@ -2528,14 +2528,12 @@
             } catch (err) {
                 hideLoader();
                 const isDenied = String(err && err.message || "").toLowerCase().includes("permission");
-                const firebaseCode = err && err.code ? String(err.code) : "unknown";
-                console.error("GTC launchLiveExam failed:", err);
                 openDialog(
                     "🔒",
                     isDenied ? "Exam Locked" : "Connection Error",
                     isDenied
                         ? "परीक्षा विंडो सर्वर द्वारा बंद है (रविवार 8 AM – 12 PM IST)।"
-                        : `Firebase से डेटा नहीं मिला। Error: <b>${escapeHtml(firebaseCode)}</b><br>इंटरनेट और Firebase Rules में questions_public की Read Permission जाँचें।`,
+                        : "Firebase सर्वर से कनेक्ट नहीं हो सका। इंटरनेट जांचें और पुनः प्रयास करें।",
                     () => navigateTo("home"),
                     false
                 );
@@ -4238,11 +4236,7 @@
                         kickedAt: serverTimestamp(),
                         lastPing: serverTimestamp()
                     }).catch(() => {});
-                    addAdminLog(`KICKED ${name} (Roll ${roll}) immediately back to Home Page.`, {
-                        type: "kick",
-                        testId,
-                        candKey
-                    });
+                    addAdminLog(`KICKED ${name} (Roll ${roll}) immediately back to Home Page.`);
                     showToast(`⛔ ${name} को तुरंत परीक्षा से बाहर कर दिया गया।`);
                 } catch (err) {
                     console.error("GTC teacher kick write failed:", err);
@@ -4561,89 +4555,28 @@
             showToast(admBeepEnabled ? "🔔 Alert Beep ON" : "🔕 Alert Beep OFF");
         }
 
-        function addAdminLog(msg, meta = {}) {
-            adminLogs.unshift({
-                id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-                time: new Date().toLocaleTimeString("en-IN", { hour12: true }),
-                msg,
-                ...meta
-            });
+        function addAdminLog(msg) {
+            adminLogs.unshift({ time: new Date().toLocaleTimeString("en-IN", { hour12: true }), msg });
             renderAdminLogs();
         }
 
-        // Clear the visible audit messages AND release kick restrictions for this active test.
-        // Individual log rows can still be removed without affecting the student's kick state.
-        async function clearAdminLogs() {
-            if (!currentUser) { showToast("⚠️ Teacher Login आवश्यक है।"); return; }
-            const testId = (activeMeta && activeMeta.testId) || sanitizeKey(document.getElementById("cfgTestId").value);
-            openDialog(
-                "🧹",
-                "Clear All Logs?",
-                "सभी दिखाई दे रहे Audit Logs हटेंगे और इस Active Test के Kick Records भी हटेंगे, ताकि पहले Kick किए गए विद्यार्थी दोबारा प्रवेश कर सकें। अन्य Test Data और Submissions सुरक्षित रहेंगे।",
-                async () => {
-                    try {
-                        if (testId) {
-                            // Remove only this test's kick commands; this is what blocks re-entry.
-                            await remove(ref(db, `examKicks/${testId}`));
-
-                            // Remove only roster entries marked as kicked; keep other students intact.
-                            const rosterSnap = await get(ref(db, `liveRoster/${testId}`));
-                            const roster = rosterSnap.val() || {};
-                            const cleanup = Object.entries(roster)
-                                .filter(([, student]) => student && student.kicked === true)
-                                .map(([key]) => remove(ref(db, `liveRoster/${testId}/${key}`)));
-                            await Promise.all(cleanup);
-                        }
-                        adminLogs = [];
-                        renderAdminLogs();
-                        showToast("🧹 Logs cleared — इस Test के Kick restrictions भी हट गए!");
-                    } catch (err) {
-                        console.error("GTC clear logs failed:", err);
-                        showToast("❌ Logs clear नहीं हुए: " + (err && err.message ? err.message : "Firebase error"));
-                    }
-                },
-                true
-            );
-        }
-
-        async function deleteSingleAdminLog(index) {
-            if (!Number.isInteger(index) || index < 0 || index >= adminLogs.length) return;
-            const log = adminLogs[index];
-
-            // Deleting a KICK log also releases ONLY that student's kick lock.
-            if (log && log.type === "kick" && log.testId && log.candKey) {
-                if (!currentUser) { showToast("⚠️ Teacher Login आवश्यक है।"); return; }
-                try {
-                    await remove(ref(db, `examKicks/${log.testId}/${log.candKey}`));
-                    await remove(ref(db, `liveRoster/${log.testId}/${log.candKey}`));
-                } catch (err) {
-                    console.error("GTC single kick-log delete failed:", err);
-                    showToast("❌ Kick record नहीं हट पाया: " + (err && err.code ? err.code : "Firebase error"));
-                    return;
-                }
-            }
-
-            adminLogs.splice(index, 1);
+        // FIXED: Clear Logs properly mutates the module-scoped array!
+        function clearAdminLogs() {
+            adminLogs = [];
             renderAdminLogs();
-            showToast(log && log.type === "kick"
-                ? "🗑️ Kick Log हट गया — यह विद्यार्थी अब दोबारा टेस्ट दे सकता है।"
-                : "🗑️ यह Log हटाया गया।");
+            showToast("🧹 Session Logs Cleared!");
         }
 
         function renderAdminLogs() {
             const box = document.getElementById("admLogsList");
-            if (!box) return;
             if (!adminLogs.length) {
                 box.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:20px; font-size:13px; font-weight:600;">No session logs yet.</p>`;
                 return;
             }
-            box.innerHTML = adminLogs.map((l, index) => `
-                <div class="roster-item" style="padding:9px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
-                    <div style="min-width:0; flex:1;">
-                        <div style="font-size:12.5px; font-weight:700; overflow-wrap:anywhere;">${escapeHtml(l.msg)}</div>
-                        <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); margin-top:3px;">${escapeHtml(l.time)}</div>
-                    </div>
-                    <button type="button" class="chip-btn danger" style="flex:0 0 auto; min-height:30px; padding:4px 9px; font-size:11px;" onclick="deleteSingleAdminLog(${index})" title="इस Log को हटाएँ">🗑️ Delete</button>
+            box.innerHTML = adminLogs.map(l => `
+                <div class="roster-item" style="padding:9px 12px;">
+                    <span style="font-size:12.5px; font-weight:700;">${escapeHtml(l.msg)}</span>
+                    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">${l.time}</span>
                 </div>
             `).join("");
         }
@@ -4857,7 +4790,7 @@
             dispatchInstantWarning, startVoiceBroadcast, stopVoiceBroadcast, dismissStudentVoiceMessage,
             clearLiveRosterNode, deleteStudentSubmission,
             exportAdminSubsCSV, toggleAdminBeep, playPoliceSiren, playTestTone,
-            togglePassEye, closeModal, showToast, clearAdminLogs, deleteSingleAdminLog, renderAdminLogs, refreshDocumentScroll,
+            togglePassEye, closeModal, showToast, clearAdminLogs, renderAdminLogs, refreshDocumentScroll,
             loadAllTestsHistory, activateArchivedTest, downloadSingleTestArchive,
             downloadAllHistoryFile, confirmDeleteArchivedTest
         });
