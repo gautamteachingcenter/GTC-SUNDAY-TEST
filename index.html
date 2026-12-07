@@ -2070,6 +2070,7 @@
         let examWarnUnsubPersonal = null;
         let examWarnUnsubNumeric = null;
         let examWarnUnsubAll = null;
+        const handledWarnIds = new Set();
         let examVoiceUnsubPersonal = null;
         let studentVoiceCandidatesUnsub = null;
         let studentVoicePeer = null;
@@ -2414,6 +2415,7 @@
         async function launchLiveExam(cand) {
             unlockAudio();
             showLoader("Fetching live question paper from Firebase Cloud... ⏳");
+            let examStartStage = "शुरुआत";
 
             try {
                 const testId = activeMeta.testId;
@@ -2421,6 +2423,7 @@
 
                 // A kick is final for this candidate in this test. Check Firebase
                 // before loading the paper, so refresh/re-login cannot bypass it.
+                examStartStage = "Kick Log जाँच";
                 const existingKickSnap = await get(ref(db, `examKicks/${testId}/${cand.key}`));
                 const existingKick = existingKickSnap.val();
                 if (existingKick && existingKick.action === "kick_now" && existingKick.kicked === true) {
@@ -2436,6 +2439,7 @@
                     return;
                 }
 
+                examStartStage = "Question Paper डाउनलोड";
                 const qSnap = await get(ref(db, `tests/${testId}/questions_public`));
                 const rawQs = qSnap.val();
 
@@ -2445,6 +2449,7 @@
                     return;
                 }
 
+                examStartStage = "Question Paper प्रोसेस";
                 examQuestions = toCleanArray(rawQs);
                 if (examQuestions.length === 0) {
                     hideLoader();
@@ -2452,6 +2457,7 @@
                     return;
                 }
 
+                examStartStage = "Exam UI तैयार करना";
                 // Clear any previous timers/listeners BEFORE starting new exam!
                 detachExamRealtimeListeners();
 
@@ -2527,13 +2533,24 @@
                 startExamCountdown();
             } catch (err) {
                 hideLoader();
-                const isDenied = String(err && err.message || "").toLowerCase().includes("permission");
+                console.error("GTC launchLiveExam failed:", {
+                    stage: examStartStage,
+                    code: err && err.code,
+                    message: err && err.message,
+                    error: err
+                });
+
+                const errorCode = String((err && (err.code || err.name)) || "UNKNOWN");
+                const errorMessage = String((err && err.message) || err || "Unknown error");
+                const isDenied = /permission|permission_denied/i.test(errorCode + " " + errorMessage);
+                const detail = `<br><br><b>जाँच का चरण:</b> ${escapeHtml(examStartStage)}<br><b>Error Code:</b> ${escapeHtml(errorCode)}<br><b>विवरण:</b> ${escapeHtml(errorMessage)}`;
+
                 openDialog(
                     "🔒",
-                    isDenied ? "Exam Locked" : "Connection Error",
-                    isDenied
-                        ? "परीक्षा विंडो सर्वर द्वारा बंद है (रविवार 8 AM – 12 PM IST)।"
-                        : "Firebase सर्वर से कनेक्ट नहीं हो सका। इंटरनेट जांचें और पुनः प्रयास करें।",
+                    isDenied ? "Firebase Permission Error" : "Exam Start Error",
+                    (isDenied
+                        ? "Firebase Rules ने इस Request की अनुमति नहीं दी।"
+                        : "Exam शुरू करते समय Error आया। नीचे उसका असली विवरण दिया गया है।") + detail,
                     () => navigateTo("home"),
                     false
                 );
