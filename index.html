@@ -2419,10 +2419,22 @@
                 const testId = activeMeta.testId;
                 cand.deviceId = cand.deviceId || getExamDeviceId();
 
-                // Do not block paper loading on a separate examKicks read.
-                // The real-time kick listener is attached after the paper loads;
-                // this prevents a missing read permission on examKicks from
-                // being misreported as a Firebase connection failure.
+                // A kick is final for this candidate in this test. Check Firebase
+                // before loading the paper, so refresh/re-login cannot bypass it.
+                const existingKickSnap = await get(ref(db, `examKicks/${testId}/${cand.key}`));
+                const existingKick = existingKickSnap.val();
+                if (existingKick && existingKick.action === "kick_now" && existingKick.kicked === true) {
+                    hideLoader();
+                    navigateTo("home");
+                    openDialog(
+                        "⛔",
+                        "इस टेस्ट में प्रवेश बंद है",
+                        "शिक्षक ने आपको इस परीक्षा से बाहर कर दिया है।<br><br><b>इस टेस्ट में दोबारा प्रवेश की अनुमति नहीं है।</b><br>बार-बार लॉगिन करने का प्रयास न करें। किसी समस्या के लिए शिक्षक से संपर्क करें।",
+                        null,
+                        false
+                    );
+                    return;
+                }
 
                 const qSnap = await get(ref(db, `tests/${testId}/questions_public`));
                 const rawQs = qSnap.val();
@@ -2516,12 +2528,14 @@
             } catch (err) {
                 hideLoader();
                 const isDenied = String(err && err.message || "").toLowerCase().includes("permission");
+                const firebaseCode = err && err.code ? String(err.code) : "unknown";
+                console.error("GTC launchLiveExam failed:", err);
                 openDialog(
                     "🔒",
                     isDenied ? "Exam Locked" : "Connection Error",
                     isDenied
                         ? "परीक्षा विंडो सर्वर द्वारा बंद है (रविवार 8 AM – 12 PM IST)।"
-                        : "Firebase सर्वर से कनेक्ट नहीं हो सका। इंटरनेट जांचें और पुनः प्रयास करें।",
+                        : `Firebase से डेटा नहीं मिला। Error: <b>${escapeHtml(firebaseCode)}</b><br>इंटरनेट और Firebase Rules में questions_public की Read Permission जाँचें।`,
                     () => navigateTo("home"),
                     false
                 );
@@ -4224,7 +4238,11 @@
                         kickedAt: serverTimestamp(),
                         lastPing: serverTimestamp()
                     }).catch(() => {});
-                    addAdminLog(`KICKED ${name} (Roll ${roll}) immediately back to Home Page.`);
+                    addAdminLog(`KICKED ${name} (Roll ${roll}) immediately back to Home Page.`, {
+                        type: "kick",
+                        testId,
+                        candKey
+                    });
                     showToast(`⛔ ${name} को तुरंत परीक्षा से बाहर कर दिया गया।`);
                 } catch (err) {
                     console.error("GTC teacher kick write failed:", err);
@@ -4543,8 +4561,13 @@
             showToast(admBeepEnabled ? "🔔 Alert Beep ON" : "🔕 Alert Beep OFF");
         }
 
-        function addAdminLog(msg) {
-            adminLogs.unshift({ time: new Date().toLocaleTimeString("en-IN", { hour12: true }), msg });
+        function addAdminLog(msg, meta = {}) {
+            adminLogs.unshift({
+                id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+                time: new Date().toLocaleTimeString("en-IN", { hour12: true }),
+                msg,
+                ...meta
+            });
             renderAdminLogs();
         }
 
@@ -4583,11 +4606,28 @@
             );
         }
 
-        function deleteSingleAdminLog(index) {
+        async function deleteSingleAdminLog(index) {
             if (!Number.isInteger(index) || index < 0 || index >= adminLogs.length) return;
+            const log = adminLogs[index];
+
+            // Deleting a KICK log also releases ONLY that student's kick lock.
+            if (log && log.type === "kick" && log.testId && log.candKey) {
+                if (!currentUser) { showToast("⚠️ Teacher Login आवश्यक है।"); return; }
+                try {
+                    await remove(ref(db, `examKicks/${log.testId}/${log.candKey}`));
+                    await remove(ref(db, `liveRoster/${log.testId}/${log.candKey}`));
+                } catch (err) {
+                    console.error("GTC single kick-log delete failed:", err);
+                    showToast("❌ Kick record नहीं हट पाया: " + (err && err.code ? err.code : "Firebase error"));
+                    return;
+                }
+            }
+
             adminLogs.splice(index, 1);
             renderAdminLogs();
-            showToast("🗑️ यह Log हटाया गया।");
+            showToast(log && log.type === "kick"
+                ? "🗑️ Kick Log हट गया — यह विद्यार्थी अब दोबारा टेस्ट दे सकता है।"
+                : "🗑️ यह Log हटाया गया।");
         }
 
         function renderAdminLogs() {
